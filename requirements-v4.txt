@@ -34,7 +34,7 @@ pillow_heif==1.1.1
 pluggy==1.7.0
 plyfile==1.1.2
 psutil==7.1.0
-Pygments==2.19.2
+Pygments==2.20.0
 pyparsing==3.2.5
 pytest==9.2.0
 python-dateutil==2.9.0.post0
