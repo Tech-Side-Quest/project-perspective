@@ -11,7 +11,7 @@ Every command here was run from a fresh clone on the test machine: a MacBook Air
 | Node.js 20+ and npm | building the frontend | Only at setup time |
 | git | V4 | ml-sharp is installed from a pinned git commit |
 | Google Chrome | the browser tests only | Playwright uses the installed Chrome; it downloads no browser |
-| Disk | | V1/V2 about 0.85 GB; V3 adds about 10.2 GB; V4 adds about 3.7 GB |
+| Disk | | V1/V2 about 0.85 GB; V3 adds about 10.2 GB; V4 adds about 3.9 GB |
 | Network | setup only | The app runs offline afterwards |
 
 No step uses `sudo`, changes system settings, installs packages globally, or needs an account or a token.
@@ -66,7 +66,7 @@ There is no need to restart the server: the dashboard picks V3 up on the next st
 ./scripts/setup_v4.sh --yes    # you have read the licence and accept it
 ```
 
-This creates `.venv-v4` (854 MB, with PyTorch 2.8 and Apple ml-sharp at commit `aed6527`) and downloads `sharp_2572gikvuh.pt` (2.81 GB) from Apple's CDN. The download is checked against a pinned size and SHA-256. The run on the test machine took 2 min 49 s.
+This creates `.venv-v4` (about 1.1 GB, with PyTorch 2.15 and Apple ml-sharp at commit `aed6527`) and downloads `sharp_2572gikvuh.pt` (2.81 GB) from Apple's CDN. The download is checked against a pinned size and SHA-256. The run on the test machine took 2 min 49 s.
 
 **The SHARP weights are for non-commercial research use only.** Read [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md#1-models-downloaded-by-the-setup-scripts-not-redistributed) first.
 

@@ -259,6 +259,18 @@ That subset contains V4's worst scene, so it is not representative of V4.
 - **SHARP's predicted metric scale is not reliable here.** It is off by −10 % to +118 %.
 - **The source view is reproduced faithfully** (34.2–41.1 dB against the input photo), so the errors come from geometry, not colour.
 
+### Software version
+
+The V4 numbers in this section were measured with PyTorch 2.8.0. Release v1.0.1 moved the V4 environment to PyTorch 2.15.0 (plus patched Pillow, urllib3, certifi and others) to fix security advisories. The same desk photo was built under both environments and the outputs compared:
+
+| | PyTorch 2.8.0 | PyTorch 2.15.0 |
+|---|---|---|
+| Reference render at the source camera vs the input photo | 34.89 dB | 34.89 dB |
+| Difference between the two renders | 78.8 dB PSNR, at most 8/255 on any pixel | |
+| Gaussian parameters | | means differ by 4 × 10⁻⁷ relative, opacities by 1 × 10⁻⁵ |
+| Median Gaussian depth | 0.7577 | 0.7577 |
+| Load / predict / peak footprint | 6.38 s / 15.79 s / 12.28 GB | 6.04 s / 13.3 s / 12.17 GB |
+
 ### Cost (SHARP, fp32, MPS)
 
 | Measure | Development runs (2026-12-16) | Fresh-clone benchmark (2026-12-18, desk photo) |

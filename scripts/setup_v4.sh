@@ -17,7 +17,7 @@ if [ -z "$ACCEPT" ]; then
 fi
 command -v git >/dev/null || { echo "git is required to install Apple ml-sharp"; exit 1; }
 [ -x .venv-v4/bin/python ] || { echo "· creating .venv-v4 with $PY"; "$PY" -m venv .venv-v4; }
-echo "· installing V4 dependencies into .venv-v4 (PyTorch, Apple ml-sharp @ aed6527; about 0.9 GB)"
+echo "· installing V4 dependencies into .venv-v4 (PyTorch, Apple ml-sharp @ aed6527; about 1.1 GB)"
 .venv-v4/bin/python -m pip install --quiet --upgrade pip
 .venv-v4/bin/python -m pip install --quiet -r requirements-v4.txt
 echo "· downloading + verifying the SHARP checkpoint"

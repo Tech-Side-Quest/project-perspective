@@ -199,7 +199,7 @@ Software tested: Python 3.13.4, Node.js 24.1, npm 11.3, and Google Chrome 159 fo
 | V1/V2 (required) | 161.1 MB | `.venv` 531 MB, `node_modules` 126 MB | Server about 0.9 GB after the models load, about 2.1 GB after the benchmark run |
 | V3 QUICK (SD 1.5) | 2.13 GB | `.venv-v3` about 1.1 GB, shared by both V3 models | Worker footprint 6.05 GiB in a fresh worker |
 | V3 HIGH / MAXIMUM (SDXL) | 6.94 GB | (shared) | Worker footprint 9.4–11.0 GiB; memory pressure reached CRITICAL on the first job after a worker start |
-| V4 (SHARP) | 2.81 GB | `.venv-v4` 854 MB | About 12.2–12.3 GB, pressure CRITICAL, swap grew 3.6–6 GB |
+| V4 (SHARP) | 2.81 GB | `.venv-v4` about 1.1 GB | About 12.2–12.3 GB, pressure CRITICAL, swap grew 3.6–6 GB |
 
 Timings on the test Mac (AC power, other apps running):
 
