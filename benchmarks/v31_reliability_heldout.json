@@ -1,0 +1,656 @@
+{
+ "what": "V3.1 evidence: should any geometric-reliability layer be repaired automatically?",
+ "profile": "v2",
+ "margin": 0.25,
+ "summary": {
+  "tear_leak": {
+   "eval_px": 905,
+   "keep_psnr_pooled": 11.222,
+   "repair_psnr_pooled": 11.512,
+   "cases_repair_better": 2,
+   "cases_with_pixels": 5
+  },
+  "stretched": {
+   "eval_px": 11822,
+   "keep_psnr_pooled": 15.731,
+   "repair_psnr_pooled": 16.107,
+   "cases_repair_better": 8,
+   "cases_with_pixels": 12
+  },
+  "edge_source": {
+   "eval_px": 112066,
+   "keep_psnr_pooled": 15.906,
+   "repair_psnr_pooled": 15.489,
+   "cases_repair_better": 4,
+   "cases_with_pixels": 12
+  },
+  "fragment": {
+   "eval_px": 44812,
+   "keep_psnr_pooled": 14.471,
+   "repair_psnr_pooled": 13.416,
+   "cases_repair_better": 5,
+   "cases_with_pixels": 12
+  },
+  "grazing": {
+   "eval_px": 295526,
+   "keep_psnr_pooled": 18.819,
+   "repair_psnr_pooled": 17.098,
+   "cases_repair_better": 1,
+   "cases_with_pixels": 12
+  }
+ },
+ "cases": [
+  {
+   "case": "middlebury/Adirondack",
+   "size": [
+    1024,
+    707
+   ],
+   "strict_frac": 0.10196,
+   "layers": {
+    "tear_leak": {
+     "frac": 5e-05,
+     "eval_px": 33,
+     "keep_psnr": 7.605,
+     "repair_psnr": 19.031,
+     "strict_psnr_before": 20.753,
+     "strict_psnr_after": 20.864
+    },
+    "stretched": {
+     "frac": 0.00059,
+     "eval_px": 382,
+     "keep_psnr": 21.184,
+     "repair_psnr": 20.662,
+     "strict_psnr_before": 20.753,
+     "strict_psnr_after": 20.722
+    },
+    "edge_source": {
+     "frac": 0.01184,
+     "eval_px": 6727,
+     "keep_psnr": 21.265,
+     "repair_psnr": 17.301,
+     "strict_psnr_before": 20.753,
+     "strict_psnr_after": 19.863
+    },
+    "fragment": {
+     "frac": 0.00044,
+     "eval_px": 289,
+     "keep_psnr": 14.5,
+     "repair_psnr": 15.125,
+     "strict_psnr_before": 20.753,
+     "strict_psnr_after": 20.751
+    },
+    "grazing": {
+     "frac": 0.02026,
+     "eval_px": 14194,
+     "keep_psnr": 22.601,
+     "repair_psnr": 21.729,
+     "strict_psnr_before": 20.753,
+     "strict_psnr_after": 20.112
+    }
+   },
+   "seconds": 8.2
+  },
+  {
+   "case": "middlebury/ArtL",
+   "size": [
+    694,
+    554
+   ],
+   "strict_frac": 0.24608,
+   "layers": {
+    "tear_leak": {
+     "frac": 0.0,
+     "eval_px": 0,
+     "keep_psnr": null,
+     "repair_psnr": null,
+     "strict_psnr_before": 15.859,
+     "strict_psnr_after": 15.859
+    },
+    "stretched": {
+     "frac": 0.00096,
+     "eval_px": 245,
+     "keep_psnr": 15.002,
+     "repair_psnr": 16.248,
+     "strict_psnr_before": 15.859,
+     "strict_psnr_after": 15.908
+    },
+    "edge_source": {
+     "frac": 0.02959,
+     "eval_px": 8735,
+     "keep_psnr": 15.494,
+     "repair_psnr": 15.001,
+     "strict_psnr_before": 15.859,
+     "strict_psnr_after": 15.958
+    },
+    "fragment": {
+     "frac": 0.00438,
+     "eval_px": 1525,
+     "keep_psnr": 18.582,
+     "repair_psnr": 17.943,
+     "strict_psnr_before": 15.859,
+     "strict_psnr_after": 15.799
+    },
+    "grazing": {
+     "frac": 0.05258,
+     "eval_px": 19363,
+     "keep_psnr": 19.453,
+     "repair_psnr": 15.336,
+     "strict_psnr_before": 15.859,
+     "strict_psnr_after": 15.802
+    }
+   },
+   "seconds": 3.8
+  },
+  {
+   "case": "middlebury/Jadeplant",
+   "size": [
+    1024,
+    772
+   ],
+   "strict_frac": 0.27947,
+   "layers": {
+    "tear_leak": {
+     "frac": 3e-05,
+     "eval_px": 20,
+     "keep_psnr": 17.349,
+     "repair_psnr": 16.863,
+     "strict_psnr_before": 16.024,
+     "strict_psnr_after": 16.026
+    },
+    "stretched": {
+     "frac": 0.00746,
+     "eval_px": 4444,
+     "keep_psnr": 15.385,
+     "repair_psnr": 15.853,
+     "strict_psnr_before": 16.024,
+     "strict_psnr_after": 16.046
+    },
+    "edge_source": {
+     "frac": 0.01826,
+     "eval_px": 11425,
+     "keep_psnr": 15.004,
+     "repair_psnr": 15.015,
+     "strict_psnr_before": 16.024,
+     "strict_psnr_after": 16.049
+    },
+    "fragment": {
+     "frac": 0.0201,
+     "eval_px": 12924,
+     "keep_psnr": 13.862,
+     "repair_psnr": 15.131,
+     "strict_psnr_before": 16.024,
+     "strict_psnr_after": 16.076
+    },
+    "grazing": {
+     "frac": 0.07646,
+     "eval_px": 57160,
+     "keep_psnr": 20.123,
+     "repair_psnr": 18.542,
+     "strict_psnr_before": 16.024,
+     "strict_psnr_after": 16.066
+    }
+   },
+   "seconds": 14.0
+  },
+  {
+   "case": "middlebury/Motorcycle",
+   "size": [
+    1024,
+    687
+   ],
+   "strict_frac": 0.13395,
+   "layers": {
+    "tear_leak": {
+     "frac": 0.00016,
+     "eval_px": 111,
+     "keep_psnr": 10.75,
+     "repair_psnr": 8.968,
+     "strict_psnr_before": 14.794,
+     "strict_psnr_after": 14.794
+    },
+    "stretched": {
+     "frac": 0.00156,
+     "eval_px": 949,
+     "keep_psnr": 15.889,
+     "repair_psnr": 16.391,
+     "strict_psnr_before": 14.794,
+     "strict_psnr_after": 14.856
+    },
+    "edge_source": {
+     "frac": 0.02279,
+     "eval_px": 13662,
+     "keep_psnr": 15.616,
+     "repair_psnr": 15.139,
+     "strict_psnr_before": 14.794,
+     "strict_psnr_after": 14.5
+    },
+    "fragment": {
+     "frac": 0.00977,
+     "eval_px": 6448,
+     "keep_psnr": 14.184,
+     "repair_psnr": 12.55,
+     "strict_psnr_before": 14.794,
+     "strict_psnr_after": 14.247
+    },
+    "grazing": {
+     "frac": 0.0425,
+     "eval_px": 27150,
+     "keep_psnr": 16.158,
+     "repair_psnr": 14.877,
+     "strict_psnr_before": 14.794,
+     "strict_psnr_after": 14.286
+    }
+   },
+   "seconds": 9.0
+  },
+  {
+   "case": "middlebury/Piano",
+   "size": [
+    1024,
+    697
+   ],
+   "strict_frac": 0.104,
+   "layers": {
+    "tear_leak": {
+     "frac": 0.0,
+     "eval_px": 0,
+     "keep_psnr": null,
+     "repair_psnr": null,
+     "strict_psnr_before": 17.724,
+     "strict_psnr_after": 17.724
+    },
+    "stretched": {
+     "frac": 0.00117,
+     "eval_px": 746,
+     "keep_psnr": 17.576,
+     "repair_psnr": 17.497,
+     "strict_psnr_before": 17.724,
+     "strict_psnr_after": 18.125
+    },
+    "edge_source": {
+     "frac": 0.01428,
+     "eval_px": 8458,
+     "keep_psnr": 19.045,
+     "repair_psnr": 17.966,
+     "strict_psnr_before": 17.724,
+     "strict_psnr_after": 17.593
+    },
+    "fragment": {
+     "frac": 2e-05,
+     "eval_px": 10,
+     "keep_psnr": 15.43,
+     "repair_psnr": 30.004,
+     "strict_psnr_before": 17.724,
+     "strict_psnr_after": 17.714
+    },
+    "grazing": {
+     "frac": 0.01192,
+     "eval_px": 7935,
+     "keep_psnr": 21.406,
+     "repair_psnr": 19.793,
+     "strict_psnr_before": 17.724,
+     "strict_psnr_after": 17.813
+    }
+   },
+   "seconds": 7.7
+  },
+  {
+   "case": "middlebury/Pipes",
+   "size": [
+    1024,
+    676
+   ],
+   "strict_frac": 0.19732,
+   "layers": {
+    "tear_leak": {
+     "frac": 0.0008,
+     "eval_px": 513,
+     "keep_psnr": 10.279,
+     "repair_psnr": 11.455,
+     "strict_psnr_before": 14.84,
+     "strict_psnr_after": 14.95
+    },
+    "stretched": {
+     "frac": 0.00261,
+     "eval_px": 1192,
+     "keep_psnr": 15.795,
+     "repair_psnr": 15.714,
+     "strict_psnr_before": 14.84,
+     "strict_psnr_after": 14.879
+    },
+    "edge_source": {
+     "frac": 0.04346,
+     "eval_px": 23438,
+     "keep_psnr": 15.438,
+     "repair_psnr": 14.663,
+     "strict_psnr_before": 14.84,
+     "strict_psnr_after": 14.789
+    },
+    "fragment": {
+     "frac": 0.0255,
+     "eval_px": 14065,
+     "keep_psnr": 15.189,
+     "repair_psnr": 14.563,
+     "strict_psnr_before": 14.84,
+     "strict_psnr_after": 14.855
+    },
+    "grazing": {
+     "frac": 0.04754,
+     "eval_px": 25927,
+     "keep_psnr": 16.012,
+     "repair_psnr": 15.332,
+     "strict_psnr_before": 14.84,
+     "strict_psnr_after": 14.773
+    }
+   },
+   "seconds": 9.3
+  },
+  {
+   "case": "middlebury/Playroom",
+   "size": [
+    1024,
+    697
+   ],
+   "strict_frac": 0.1745,
+   "layers": {
+    "tear_leak": {
+     "frac": 0.0,
+     "eval_px": 0,
+     "keep_psnr": null,
+     "repair_psnr": null,
+     "strict_psnr_before": 14.92,
+     "strict_psnr_after": 14.92
+    },
+    "stretched": {
+     "frac": 0.00185,
+     "eval_px": 1147,
+     "keep_psnr": 15.225,
+     "repair_psnr": 15.857,
+     "strict_psnr_before": 14.92,
+     "strict_psnr_after": 14.976
+    },
+    "edge_source": {
+     "frac": 0.01129,
+     "eval_px": 6680,
+     "keep_psnr": 15.088,
+     "repair_psnr": 14.444,
+     "strict_psnr_before": 14.92,
+     "strict_psnr_after": 15.402
+    },
+    "fragment": {
+     "frac": 0.00957,
+     "eval_px": 5332,
+     "keep_psnr": 13.377,
+     "repair_psnr": 10.979,
+     "strict_psnr_before": 14.92,
+     "strict_psnr_after": 14.972
+    },
+    "grazing": {
+     "frac": 0.02038,
+     "eval_px": 13174,
+     "keep_psnr": 16.789,
+     "repair_psnr": 16.226,
+     "strict_psnr_before": 14.92,
+     "strict_psnr_after": 15.05
+    }
+   },
+   "seconds": 7.8
+  },
+  {
+   "case": "middlebury/Playtable",
+   "size": [
+    1024,
+    697
+   ],
+   "strict_frac": 0.14486,
+   "layers": {
+    "tear_leak": {
+     "frac": 0.00032,
+     "eval_px": 228,
+     "keep_psnr": 16.793,
+     "repair_psnr": 12.682,
+     "strict_psnr_before": 16.09,
+     "strict_psnr_after": 16.079
+    },
+    "stretched": {
+     "frac": 0.00148,
+     "eval_px": 829,
+     "keep_psnr": 13.958,
+     "repair_psnr": 14.019,
+     "strict_psnr_before": 16.09,
+     "strict_psnr_after": 15.845
+    },
+    "edge_source": {
+     "frac": 0.0153,
+     "eval_px": 9649,
+     "keep_psnr": 13.754,
+     "repair_psnr": 15.697,
+     "strict_psnr_before": 16.09,
+     "strict_psnr_after": 15.656
+    },
+    "fragment": {
+     "frac": 0.00312,
+     "eval_px": 1968,
+     "keep_psnr": 14.553,
+     "repair_psnr": 10.159,
+     "strict_psnr_before": 16.09,
+     "strict_psnr_after": 15.767
+    },
+    "grazing": {
+     "frac": 0.01463,
+     "eval_px": 9299,
+     "keep_psnr": 16.439,
+     "repair_psnr": 16.511,
+     "strict_psnr_before": 16.09,
+     "strict_psnr_after": 15.801
+    }
+   },
+   "seconds": 12.8
+  },
+  {
+   "case": "middlebury/Recycle",
+   "size": [
+    1024,
+    691
+   ],
+   "strict_frac": 0.07654,
+   "layers": {
+    "tear_leak": {
+     "frac": 0.0,
+     "eval_px": 0,
+     "keep_psnr": null,
+     "repair_psnr": null,
+     "strict_psnr_before": 19.859,
+     "strict_psnr_after": 19.859
+    },
+    "stretched": {
+     "frac": 0.00083,
+     "eval_px": 546,
+     "keep_psnr": 15.693,
+     "repair_psnr": 16.802,
+     "strict_psnr_before": 19.859,
+     "strict_psnr_after": 19.8
+    },
+    "edge_source": {
+     "frac": 0.00723,
+     "eval_px": 4319,
+     "keep_psnr": 15.962,
+     "repair_psnr": 17.849,
+     "strict_psnr_before": 19.859,
+     "strict_psnr_after": 19.09
+    },
+    "fragment": {
+     "frac": 1e-05,
+     "eval_px": 2,
+     "keep_psnr": 8.662,
+     "repair_psnr": 38.509,
+     "strict_psnr_before": 19.859,
+     "strict_psnr_after": 19.859
+    },
+    "grazing": {
+     "frac": 0.01357,
+     "eval_px": 9260,
+     "keep_psnr": 19.461,
+     "repair_psnr": 18.707,
+     "strict_psnr_before": 19.859,
+     "strict_psnr_after": 19.152
+    }
+   },
+   "seconds": 10.0
+  },
+  {
+   "case": "middlebury/Shelves",
+   "size": [
+    1024,
+    690
+   ],
+   "strict_frac": 0.0862,
+   "layers": {
+    "tear_leak": {
+     "frac": 0.0,
+     "eval_px": 0,
+     "keep_psnr": null,
+     "repair_psnr": null,
+     "strict_psnr_before": 19.243,
+     "strict_psnr_after": 19.243
+    },
+    "stretched": {
+     "frac": 0.00121,
+     "eval_px": 800,
+     "keep_psnr": 18.591,
+     "repair_psnr": 18.778,
+     "strict_psnr_before": 19.243,
+     "strict_psnr_after": 19.306
+    },
+    "edge_source": {
+     "frac": 0.02004,
+     "eval_px": 13334,
+     "keep_psnr": 20.236,
+     "repair_psnr": 17.75,
+     "strict_psnr_before": 19.243,
+     "strict_psnr_after": 18.203
+    },
+    "fragment": {
+     "frac": 0.00321,
+     "eval_px": 2245,
+     "keep_psnr": 16.384,
+     "repair_psnr": 11.9,
+     "strict_psnr_before": 19.243,
+     "strict_psnr_after": 18.046
+    },
+    "grazing": {
+     "frac": 0.05861,
+     "eval_px": 39866,
+     "keep_psnr": 26.641,
+     "repair_psnr": 22.437,
+     "strict_psnr_before": 19.243,
+     "strict_psnr_after": 18.28
+    }
+   },
+   "seconds": 7.9
+  },
+  {
+   "case": "middlebury/Teddy",
+   "size": [
+    900,
+    750
+   ],
+   "strict_frac": 0.1238,
+   "layers": {
+    "tear_leak": {
+     "frac": 0.0,
+     "eval_px": 0,
+     "keep_psnr": null,
+     "repair_psnr": null,
+     "strict_psnr_before": 18.895,
+     "strict_psnr_after": 18.895
+    },
+    "stretched": {
+     "frac": 0.0006,
+     "eval_px": 388,
+     "keep_psnr": 20.579,
+     "repair_psnr": 18.458,
+     "strict_psnr_before": 18.895,
+     "strict_psnr_after": 18.802
+    },
+    "edge_source": {
+     "frac": 0.00458,
+     "eval_px": 2471,
+     "keep_psnr": 15.945,
+     "repair_psnr": 13.467,
+     "strict_psnr_before": 18.895,
+     "strict_psnr_after": 18.508
+    },
+    "fragment": {
+     "frac": 0.0,
+     "eval_px": 3,
+     "keep_psnr": 19.243,
+     "repair_psnr": 21.871,
+     "strict_psnr_before": 18.895,
+     "strict_psnr_after": 18.895
+    },
+    "grazing": {
+     "frac": 0.05182,
+     "eval_px": 34489,
+     "keep_psnr": 22.408,
+     "repair_psnr": 17.271,
+     "strict_psnr_before": 18.895,
+     "strict_psnr_after": 18.303
+    }
+   },
+   "seconds": 7.3
+  },
+  {
+   "case": "middlebury/Vintage",
+   "size": [
+    1024,
+    681
+   ],
+   "strict_frac": 0.13484,
+   "layers": {
+    "tear_leak": {
+     "frac": 0.0,
+     "eval_px": 0,
+     "keep_psnr": null,
+     "repair_psnr": null,
+     "strict_psnr_before": 16.344,
+     "strict_psnr_after": 16.344
+    },
+    "stretched": {
+     "frac": 0.00023,
+     "eval_px": 154,
+     "keep_psnr": 11.516,
+     "repair_psnr": 12.86,
+     "strict_psnr_before": 16.344,
+     "strict_psnr_after": 15.991
+    },
+    "edge_source": {
+     "frac": 0.00471,
+     "eval_px": 3168,
+     "keep_psnr": 13.074,
+     "repair_psnr": 13.399,
+     "strict_psnr_before": 16.344,
+     "strict_psnr_after": 15.593
+    },
+    "fragment": {
+     "frac": 0.0,
+     "eval_px": 1,
+     "keep_psnr": 22.612,
+     "repair_psnr": 15.964,
+     "strict_psnr_before": 16.344,
+     "strict_psnr_after": 16.344
+    },
+    "grazing": {
+     "frac": 0.05469,
+     "eval_px": 37709,
+     "keep_psnr": 16.818,
+     "repair_psnr": 15.526,
+     "strict_psnr_before": 16.344,
+     "strict_psnr_after": 14.348
+    }
+   },
+   "seconds": 8.7
+  }
+ ]
+}

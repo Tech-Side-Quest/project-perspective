@@ -1,0 +1,18 @@
+{
+ "source": "gallery/photos/street_alley.jpg",
+ "source_sha256": "f9ee310b75aaa0f704d29e0da59d4dd3e030ec0746bb9beddf3c96ad216eb88c",
+ "camera": {
+  "tx": 0.0,
+  "ty": 0.0,
+  "tz": 0.0,
+  "yaw": 0.0,
+  "pitch": 0.0,
+  "roll": 0.0,
+  "orbit_az": 1.9235644595105441,
+  "orbit_el": 0.5770693378531632,
+  "pivot_z": 3.2029,
+  "zoom": 1.0
+ },
+ "profile": "v2",
+ "note": "V2 raw render of gallery/photos/street_alley.jpg (CC0, see gallery/ATTRIBUTION.md) at the camera below, and its STRICT V3 mask. Used by tests/v3/test_real_model.py."
+}

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>PERSPECTIVE — Tech Side Quest EP.004</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body class="tsq">
+  <div id="app" class="app">
+    <header class="masthead">
+      <div class="brand">
+        <div class="kicker"><span id="series-name">TECH SIDE QUEST</span> <span class="slash">/</span> EP.004</div>
+        <h1 class="wordmark">PERSPECTIVE<span class="dot">.</span></h1>
+        <div class="tagline">Take the photo now. Choose the angle later.</div>
+      </div>
+      <div class="versions" role="radiogroup" aria-label="Reconstruction version">
+        <button class="ver v1" data-version="v1" role="radio" aria-checked="false" title="V1 — the original EP.004 implementation (key: shift+1)">
+          <span class="vnum">V1</span><span class="vtitle" data-label="v1">ORIGINAL.</span><span class="vsub">Initial implementation.</span></button>
+        <button class="ver v2" data-version="v2" role="radio" aria-checked="true" title="V2 — corrected geometry + LaMa (key: shift+2)">
+          <span class="vnum">V2</span><span class="vtitle" data-label="v2">REFINED.</span><span class="vsub">Lightweight reconstruction.</span></button>
+        <button class="ver v3" data-version="v3" role="radio" aria-checked="false" title="V3 — V2 geometry + local generative fill, on request only (key: shift+3)">
+          <span class="vnum">V3</span><span class="vtitle" data-label="v3">MAX QUALITY.</span><span class="vsub">Experimental generative reconstruction.</span></button>
+        <a class="ver v4" href="/studio" title="V4 — geometry-aware view synthesis from a single photo (Apple SHARP, 3D Gaussians). Opens the studio.">
+          <span class="vnum">V4</span><span class="vtitle">STUDIO.</span><span class="vsub">Geometry-aware view synthesis.</span></a>
+      </div>
+      <div class="status-block">
+        <div id="status" class="status-panel" data-state="LOCAL" data-tone="idle" aria-live="polite"><span class="led"></span><span id="status-text">LOCAL</span></div>
+        <div class="chips" id="status-chips"><span class="chip" id="status-local">127.0.0.1 · on-device · no telemetry</span></div>
+      </div>
+    </header>
+
+    <nav class="sidebar toolbar" aria-label="Tools">
+      <button data-tool="upload" title="Upload a photo (U)"><span class="ico">↑</span><span>Upload</span></button>
+      <button data-tool="gallery" title="Sample gallery (G)"><span class="ico">▦</span><span>Gallery</span></button>
+      <button data-tool="camera" title="Camera (2)"><span class="ico">◎</span><span>Camera</span></button>
+      <button data-tool="depth" title="Depth (3)"><span class="ico">◐</span><span>Depth</span></button>
+      <button data-tool="geometry" title="Geometry (4)"><span class="ico">△</span><span>Geometry</span></button>
+      <button data-tool="mask" title="Mask (5)"><span class="ico">▨</span><span>Mask</span></button>
+      <button data-tool="compare" title="Compare (7)"><span class="ico">◧</span><span>Compare</span></button>
+      <button data-tool="export" title="Export (E)"><span class="ico">⤓</span><span>Export</span></button>
+      <div class="toolbar-spacer"></div>
+      <button data-tool="lab" title="Lab readout (L)"><span class="ico">≋</span><span>Lab</span></button>
+      <button data-tool="record" title="Recording mode (R)"><span class="ico">●</span><span>Record</span></button>
+      <button data-tool="clear" title="Clear session"><span class="ico">✕</span><span>Clear</span></button>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden />
+    </nav>
+
+    <main class="stage">
+      <div class="tab-strip tabs" role="tablist">
+        <button role="tab" data-tab="original"><span class="num">01</span>Original</button>
+        <button role="tab" data-tab="perspective" class="active"><span class="num">02</span>Perspective</button>
+        <button role="tab" data-tab="depth"><span class="num">03</span>Depth</button>
+        <button role="tab" data-tab="geometry"><span class="num">04</span>Geometry</button>
+        <button role="tab" data-tab="mask"><span class="num">05</span>Mask</button>
+        <button role="tab" data-tab="reconstructed"><span class="num">06</span>Reconstructed</button>
+        <button role="tab" data-tab="compare"><span class="num">07</span>Compare</button>
+      </div>
+
+      <div id="viewport" class="viewport">
+        <div class="viewfinder" id="viewfinder">
+          <div class="vf-head"><span id="vf-id" class="mono">—</span><span id="vf-dims" class="mono"></span>
+            <button id="vf-full" class="vf-btn" title="Fullscreen viewfinder (F)">⛶</button></div>
+          <div class="frame" id="frame">
+            <canvas id="gl"></canvas>
+            <img id="img-main" class="layer" alt="" />
+            <canvas id="med" class="layer med" style="display:none" aria-label="Mask editor canvas (target-image pixels)"></canvas>
+            <div id="compare" class="layer compare">
+              <img id="cmp-a" alt="" /><div id="cmp-b-wrap"><img id="cmp-b" alt="" /></div>
+              <div id="cmp-handle" class="cmp-handle" role="slider" aria-label="Comparison split" tabindex="0"><span></span></div>
+              <div class="cmp-label left" id="cmp-label-a">ORIGINAL</div><div class="cmp-label right" id="cmp-label-b">AI RECONSTRUCTION</div>
+            </div>
+            <div id="hud" class="hud"></div>
+            <div id="badge" class="badge" hidden></div>
+            <div id="busy" class="busy" hidden><div class="bar"></div><span id="busy-text">Working…</span></div>
+          </div>
+          <div id="legend" class="legend" hidden></div>
+        </div>
+        <div id="sheet" class="sheet" hidden>
+          <div class="sheet-head">
+            <div class="segmented" id="cmp-style"><button data-cs="sheet" class="active">CONTACT SHEET</button><button data-cs="split">SPLIT</button></div>
+            <div class="split-pick" id="split-pick" hidden>
+              <label>LEFT <select id="split-a"></select></label><label>RIGHT <select id="split-b"></select></label>
+            </div>
+            <button class="btn btn-primary" id="run-compare">Render V1 + V2 at this camera</button>
+            <span class="mono sheet-note" id="sheet-note"></span>
+          </div>
+          <div class="contact-sheet" id="contact"></div>
+          <div class="sheet-table-wrap"><table class="sheet-table" id="sheet-table"></table></div>
+        </div>
+        <div id="empty" class="empty">
+          <div class="empty-inner panel">
+            <h2 class="panel-title big">START</h2>
+            <div class="panel-body">
+              <p class="empty-h">Drop a photograph here.</p>
+              <p>JPEG · PNG · WebP · HEIC. It stays on this computer.</p>
+              <div class="empty-actions"><button class="btn btn-primary" id="empty-upload">Choose photo</button><button class="btn" id="empty-gallery">Open sample gallery</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lower">
+        <div class="presets" id="presets"></div>
+        <div class="metrics" id="metrics"></div>
+      </div>
+    </main>
+
+    <aside class="inspector" id="inspector">
+      <section class="panel" data-section="camera">
+        <h3 class="panel-title">CAMERA <small id="cam-units">relative units · nearest surface = 1</small></h3>
+        <div class="panel-actions"><button class="btn btn-primary" id="reset-cam">Reset view <kbd>0</kbd></button><button class="btn" id="overlay-toggle">Show missing <kbd>M</kbd></button></div>
+        <div id="camera-controls"></div>
+      </section>
+
+      <section class="panel" data-section="reconstruction" id="recon-panel">
+        <h3 class="panel-title">RECONSTRUCTION <small id="recon-ver">V2 · LaMa</small></h3>
+        <div class="panel-body">
+          <div id="recon-level" class="level" data-level="">—</div>
+          <div class="segmented" id="mode-seg">
+            <button data-mode="raw" class="active">RAW GEOMETRY</button><button data-mode="quick">QUICK REPAIR</button><button data-mode="ai">AI RECONSTRUCTION</button>
+          </div>
+          <div class="row"><button id="run-ai" class="btn btn-primary">Reconstruct missing regions <kbd>A</kbd></button></div>
+          <label class="check"><input type="checkbox" id="outline-ai" checked /> Outline synthesised areas</label>
+          <div id="recon-info" class="kv"></div>
+          <p class="note">Quick Repair is classical OpenCV inpainting (not AI). AI Reconstruction runs LaMa only on missing pixels; every valid pixel is copied unchanged from the geometric render. Synthesised areas are plausible estimates, not recovered detail.</p>
+        </div>
+      </section>
+
+      <section class="panel" data-section="generative" id="gen-panel" hidden>
+        <h3 class="panel-title big" id="gen-title">GENERATIVE LAB</h3>
+        <div class="panel-body gen">
+          <div class="gen-install" id="gen-install"></div>
+          <div class="field"><span class="flabel">QUALITY PRESET</span>
+            <div class="segmented" id="gen-preset"><button data-preset-v3="quick">QUICK</button><button data-preset-v3="high" class="active">HIGH</button><button data-preset-v3="maximum">MAXIMUM</button></div></div>
+          <div class="field"><span class="flabel">AUTHORIZED REGION</span>
+            <div class="segmented" id="gen-mode"><button data-gmode="strict" class="active">STRICT</button><button data-gmode="adaptive" title="Measured: lower accuracy on real held-out views; may touch hair next to a face">ADAPTIVE</button><button data-gmode="maximum" title="Same mask as ADAPTIVE (the MAXIMUM preset adds compute, not mask); measured lower accuracy on real held-out views">MAXIMUM</button></div></div>
+          <div class="field"><span class="flabel">BORDERS</span>
+            <div class="segmented" id="gen-outpaint"><button data-op="preserve" class="active">PRESERVE FULL FRAME</button><button data-op="crop">CROP UNSUPPORTED</button></div></div>
+          <div class="gen-stats" id="gen-stats"></div>
+          <div class="row"><button class="btn" id="gen-inspect">Inspect authorized mask</button></div>
+          <details class="group gen-adv" id="gen-adv">
+            <summary>PROMPT · SEED · CANDIDATES</summary>
+            <div class="group-body">
+              <label class="flabel" for="gen-prompt">PROMPT (optional, editable)</label>
+              <textarea id="gen-prompt" rows="3"></textarea>
+              <label class="flabel" for="gen-neg">NEGATIVE PROMPT</label>
+              <textarea id="gen-neg" rows="2"></textarea>
+              <div class="gen-nums">
+                <label>Seed <input type="number" id="gen-seed" min="0" max="2147483647" value="1234" /></label>
+                <label>Candidates <input type="number" id="gen-cands" min="1" max="4" value="1" /></label>
+                <label>Steps <input type="number" id="gen-steps" min="8" max="50" /></label>
+                <label>Strength <input type="number" id="gen-strength" min="0.2" max="1" step="0.05" /></label>
+                <label>Guidance <input type="number" id="gen-guidance" min="1" max="15" step="0.5" /></label>
+                <label>Effective <output id="gen-eff" class="value-box">—</output></label>
+              </div>
+              <p class="note" id="gen-eff-note">The model runs int(steps × strength) denoising steps per crop and candidate.</p>
+              <button class="btn btn-paper" id="gen-reset-prompt">Restore default prompt</button>
+            </div>
+          </details>
+          <button class="btn btn-hero" id="gen-run">GENERATE RECONSTRUCTION</button>
+          <div class="gen-progress" id="gen-progress" hidden>
+            <div class="gp-row"><span id="gp-state" class="gp-state">—</span><span id="gp-elapsed" class="mono">0.0 s</span></div>
+            <div class="gp-steps" id="gp-steps"></div>
+            <div class="gp-warn" id="gp-warn" hidden></div>
+            <button class="btn btn-danger" id="gen-cancel">Cancel</button>
+          </div>
+          <div id="gen-result" class="gen-result"></div>
+          <p class="note">V3 runs only when you press the button, in a separate local process (~7 GB of weights, minutes per image). Only authorized pixels change; every other pixel is byte-identical to the V2 render. Generated content is invented, not recovered.</p>
+        </div>
+      </section>
+
+      <section class="panel med-panel" data-section="mask-editor" id="med-panel" hidden>
+        <h3 class="panel-title big">MASK EDITOR <small id="med-view">—</small></h3>
+        <div class="panel-body gen">
+          <div class="row"><button class="btn btn-primary" id="med-open">Edit mask on the frame</button><button class="btn" id="med-close" hidden>Done editing</button></div>
+          <div class="field"><span class="flabel">TOOL</span>
+            <div class="segmented med-tools" id="med-tools">
+              <button data-tool-med="repair" class="t-repair" title="Authorize pixels for generation (B)">REPAIR</button>
+              <button data-tool-med="erase" class="t-erase" title="Remove your edits (N)">ERASE</button>
+              <button data-tool-med="protect" class="t-protect" title="Keep reprojected pixels unchanged (K)">PROTECT</button>
+              <button data-tool-med="region" class="t-region" title="Drag a box: localized reconstruction region (O)">REGION</button>
+              <button data-tool-med="pan" title="Pan (H, or hold Space)">PAN</button>
+            </div></div>
+          <div class="med-sliders">
+            <label class="slider"><span>Brush</span><input type="range" id="med-size" min="2" max="160" value="24" /><output id="med-size-o">24 px</output></label>
+            <label class="slider"><span>Overlay</span><input type="range" id="med-opacity" min="0" max="100" value="60" /><output id="med-opacity-o">60 %</output></label>
+          </div>
+          <div class="med-actions">
+            <button class="btn" id="med-undo" title="Undo (⌘Z)">Undo</button><button class="btn" id="med-redo" title="Redo (⇧⌘Z)">Redo</button>
+            <button class="btn btn-paper" id="med-reset" title="Remove every edit: back to the automatic mask">Reset to automatic</button>
+          </div>
+          <div class="segmented med-zoom" id="med-zoom"><button data-mz="1" class="active">FIT</button><button data-mz="2">2×</button><button data-mz="4">4×</button><button data-mz="8">8×</button></div>
+          <div class="gen-stats" id="med-stats"></div>
+          <div class="med-verify mono" id="med-verify"></div>
+          <details class="group gen-adv" id="med-roi-box" open>
+            <summary>LOCALIZED RECONSTRUCTION</summary>
+            <div class="group-body">
+              <div class="mono" id="med-roi">No region selected · use REGION and drag a box on the frame.</div>
+              <label class="slider"><span>Context</span><input type="range" id="med-pad" min="0" max="100" value="25" /><output id="med-pad-o">25 %</output></label>
+              <label class="check"><input type="checkbox" id="med-roi-only" /> LaMa everywhere + generative model only inside the region</label>
+              <button class="btn btn-paper" id="med-roi-clear">Clear region</button>
+              <p class="note">The region is processed last, in its own padded crop at full model resolution. Only authorized pixels inside it are written by that pass, feathered in at its edge. Pixels outside the mask are never changed.</p>
+            </div>
+          </details>
+          <details class="group gen-adv" id="med-rel-box">
+            <summary>GEOMETRY DIAGNOSTICS</summary>
+            <div class="group-body">
+              <label class="check"><input type="checkbox" id="med-rel-show" /> Show reliability diagnostic as the editor background</label>
+              <div id="med-rel" class="med-rel"></div>
+              <p class="note">Suggestions only. Nothing here is added to the mask unless you press its button. Evidence: 12 held-out Middlebury views (benchmarks/v31_reliability_heldout.json).</p>
+            </div>
+          </details>
+          <div class="med-legend" id="med-legend"></div>
+        </div>
+      </section>
+
+      <section class="panel" data-section="cost" id="cost-panel" hidden>
+        <h3 class="panel-title">WHAT DOES IT COST?</h3>
+        <div class="panel-body cost" id="cost"></div>
+      </section>
+
+      <section class="panel" data-section="depth">
+        <h3 class="panel-title">DEPTH &amp; GEOMETRY</h3>
+        <div class="panel-body">
+          <div id="depth-info" class="kv"></div>
+          <details class="group" id="adv-geometry"><summary>ADVANCED GEOMETRY</summary>
+            <div class="group-body"><div id="depth-controls" class="controls"></div>
+              <div class="row"><button id="apply-scene" class="btn btn-primary">Rebuild scene</button></div></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="panel" data-section="export">
+        <h3 class="panel-title">EXPORT</h3>
+        <div class="panel-body">
+          <div class="controls">
+            <label>Image<select id="exp-kind">
+              <option value="raw">Raw geometry view</option><option value="quick">Quick repair view</option><option value="ai">AI reconstruction view (V1/V2)</option>
+              <option value="depth_colour">Depth (colour)</option><option value="depth_gray">Depth (grayscale)</option><option value="mask">Missing-region mask</option>
+              <option value="categories">Mask categories</option><option value="comparison">Side-by-side comparison</option></select></label>
+            <label>Format<select id="exp-fmt"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label>
+            <label>Resolution<select id="exp-res"><option value="1024">1024 px</option><option value="1536">1536 px</option><option value="2048">2048 px (max)</option></select></label>
+          </div>
+          <div class="row"><button id="do-export" class="btn btn-primary">Export <kbd>E</kbd></button><button id="exp-v3" class="btn" hidden>Download V3 result (PNG)</button></div>
+          <p class="note">Exports are re-encoded with no EXIF, GPS or camera metadata, and never include overlays unless the image kind is an overlay.</p>
+        </div>
+      </section>
+    </aside>
+
+    <section id="lab" class="lab panel" hidden>
+      <h3 class="panel-title">LAB · ENGINEERING READOUT <small>measured values only</small></h3>
+      <div id="lab-grid" class="lab-grid"></div>
+    </section>
+
+    <div id="rec-bar" class="rec-bar" hidden>
+      <div class="rec-steps" id="rec-steps"></div>
+      <div class="rec-stats" id="rec-stats"></div>
+    </div>
+
+    <div id="gallery" class="drawer panel" hidden>
+      <h3 class="panel-title">SAMPLE GALLERY <button class="btn btn-paper" id="gallery-close">Close</button></h3>
+      <div class="panel-body"><div id="gallery-grid" class="gallery-grid"></div>
+      <p class="note">Photographs are CC0 / public domain (credits shown). Synthetic scenes are generated by this project.</p></div>
+    </div>
+
+    <div id="help" class="drawer help panel" hidden>
+      <h3 class="panel-title">SHORTCUTS <button class="btn btn-paper" id="help-close">Close</button></h3>
+      <div class="panel-body"><div class="kv" id="help-list"></div></div>
+    </div>
+
+    <div id="lightbox" class="lightbox" hidden>
+      <div class="lb-head"><span id="lb-title" class="lb-title"></span>
+        <div class="segmented" id="lb-zoom"><button data-z="1" class="active">FIT</button><button data-z="2">2×</button><button data-z="4">4×</button></div>
+        <button class="btn btn-paper" id="lb-close">Close <kbd>Esc</kbd></button></div>
+      <div class="lb-body" id="lb-body"><img id="lb-img" alt="" /></div>
+    </div>
+
+    <div id="toast" class="toast tsq-toast" hidden></div>
+    <div id="drop" class="drop" hidden><div>Drop to load — stays on this computer</div></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

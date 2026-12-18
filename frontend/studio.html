@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>PERSPECTIVE V4 — STUDIO · Tech Side Quest EP.004</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body class="tsq">
+  <div id="studio" class="app studio">
+    <header class="masthead">
+      <div class="brand">
+        <div class="kicker"><span>TECH SIDE QUEST</span> <span class="slash">/</span> EP.004</div>
+        <h1 class="wordmark">PERSPECTIVE<span class="dot">.</span></h1>
+        <div class="tagline">Take the photo now. Choose the angle later.</div>
+      </div>
+      <div class="versions v4row" role="navigation" aria-label="Reconstruction version">
+        <a class="ver v1" href="/?v=v1" title="V1 — original implementation"><span class="vnum">V1</span><span class="vtitle">ORIGINAL.</span><span class="vsub">Initial implementation.</span></a>
+        <a class="ver v2" href="/?v=v2" title="V2 — corrected geometry + LaMa"><span class="vnum">V2</span><span class="vtitle">REFINED.</span><span class="vsub">Lightweight reconstruction.</span></a>
+        <a class="ver v3" href="/?v=v3" title="V3 — local generative fill"><span class="vnum">V3</span><span class="vtitle">MAX QUALITY.</span><span class="vsub">Experimental generative reconstruction.</span></a>
+        <a class="ver v4" href="/studio" aria-current="page" title="V4 — geometry-aware view synthesis"><span class="vnum">V4</span><span class="vtitle">STUDIO.</span><span class="vsub">Geometry-aware view synthesis.</span></a>
+      </div>
+      <div class="status-block">
+        <div id="status" class="status-panel" data-tone="idle" aria-live="polite"><span class="led"></span><span id="status-text">LOCAL</span></div>
+        <div class="chips"><span class="chip">127.0.0.1 · on-device · no telemetry</span><span class="chip" id="chip-mem">memory —</span></div>
+      </div>
+    </header>
+
+    <nav class="sidebar toolbar" aria-label="Studio tools">
+      <button data-tool="new" title="New scene (N)"><span class="ico">＋</span><span>New</span></button>
+      <button data-tool="library" title="Saved scenes (L)"><span class="ico">▦</span><span>Scenes</span></button>
+      <button data-tool="view" class="active" title="Interactive 3D (V)"><span class="ico">◎</span><span>3D view</span></button>
+      <button data-tool="sources" title="Source cameras (C)"><span class="ico">⌖</span><span>Cameras</span></button>
+      <button data-tool="compare" title="Compare (7)"><span class="ico">◧</span><span>Compare</span></button>
+      <button data-tool="export" title="Export (E)"><span class="ico">⤓</span><span>Export</span></button>
+      <div class="toolbar-spacer"></div>
+      <button data-tool="record" title="Recording mode (R)"><span class="ico">●</span><span>Record</span></button>
+    </nav>
+
+    <main class="stage">
+      <div class="v4-top">
+        <div class="chip v4-modechip">SINGLE PHOTO · APPLE SHARP</div>
+        <div class="v4-scene-title"><span id="scene-title">No scene</span> <span class="chip paper" id="scene-coord">—</span></div>
+        <div class="segmented v4-view" role="radiogroup" aria-label="Representation">
+          <button data-view="splats" aria-pressed="true">GAUSSIANS</button>
+          <button data-view="centres" aria-pressed="false">CENTRES</button>
+          <button data-view="both" aria-pressed="false">BOTH</button>
+        </div>
+      </div>
+
+      <div id="strip" class="v4-strip" aria-label="Photos"></div>
+
+      <div id="v4-viewport" class="viewport v4-viewport">
+        <div id="canvas-host" class="v4-canvas-host"></div>
+        <div id="drop" class="v4-drop">
+          <div class="v4-drop-inner">
+            <div class="v4-drop-title" id="drop-title">DROP ONE PHOTO</div>
+            <div class="v4-drop-sub" id="drop-sub">Apple SHARP predicts a metric 3D Gaussian scene from one image. Unseen surfaces are predicted, not observed.</div>
+            <div class="v4-drop-actions">
+              <button class="btn btn-primary" id="pick-files">Choose photo</button>
+              <button class="btn btn-paper" id="open-library">Open a scene</button>
+            </div>
+            <div class="v4-missing" id="v4-missing" hidden></div>
+            <div class="v4-drop-note mono">Photos stay on this computer (runtime/v4). Nothing is uploaded anywhere.</div>
+          </div>
+        </div>
+        <div class="v4-label" id="render-label" hidden><span class="tag">GEOMETRIC RENDER</span><span id="view-class" class="tag cls">—</span></div>
+        <div class="hud mono" id="hud" hidden></div>
+        <div class="v4-inspect" id="inspect" hidden>
+          <div class="v4-inspect-head"><b id="inspect-name">photo</b><button class="btn btn-paper" id="inspect-close">Close</button></div>
+          <img id="inspect-img" alt="source photograph" />
+          <div class="v4-inspect-foot"><button class="btn btn-primary" id="inspect-fly">Move camera here</button></div>
+        </div>
+        <div class="v4-compare" id="compare" hidden></div>
+        <div class="v4-rec" id="rec" hidden>
+          <div class="v4-rec-caption"><div class="v4-rec-step mono" id="rec-step"></div><div class="v4-rec-title" id="rec-title"></div><div class="v4-rec-sub mono" id="rec-sub"></div></div>
+        </div>
+      </div>
+
+      <div class="v4-camerabar">
+        <div class="v4-presets" id="presets"></div>
+        <div class="v4-camnums mono" id="camnums"></div>
+      </div>
+    </main>
+
+    <aside class="inspector v4-inspector" aria-label="Inspector">
+      <section class="panel" id="panel-build">
+        <h2 class="panel-title">BUILD <small id="build-engine">—</small></h2>
+        <div class="panel-body">
+          <ol class="v4-stages" id="stages"></ol>
+          <div class="v4-progress" id="progress" hidden><div class="bar"><i id="progress-bar"></i></div><div class="mono" id="progress-text"></div></div>
+          <div class="panel-actions"><button class="btn btn-hero" id="build" disabled>BUILD SCENE</button></div>
+          <div class="panel-actions"><button class="btn btn-danger" id="cancel" hidden>Cancel</button></div>
+        </div>
+      </section>
+      <section class="panel" id="panel-capture" hidden>
+        <h2 class="panel-title">PHOTO CHECK <small>heuristic</small></h2>
+        <div class="panel-body" id="capture"></div>
+      </section>
+      <section class="panel" id="panel-coverage" hidden>
+        <h2 class="panel-title">CAMERA COVERAGE <small id="coverage-units">—</small></h2>
+        <div class="panel-body"><svg id="coverage" class="v4-coverage" viewBox="0 0 300 220" role="img" aria-label="Camera coverage, top view"></svg><div id="coverage-text" class="mono v4-small"></div></div>
+      </section>
+      <section class="panel" id="panel-measure">
+        <h2 class="panel-title">MEASURED <small>this Mac</small></h2>
+        <div class="panel-body"><div class="kv" id="measure"></div></div>
+      </section>
+    </aside>
+
+    <dialog id="library" class="v4-dialog">
+      <h2 class="panel-title">SCENES <button class="btn btn-paper" id="library-close">Close</button></h2>
+      <div class="panel-body" id="library-list"></div>
+    </dialog>
+    <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden />
+  </div>
+  <script type="module" src="/src/v4/studio.ts"></script>
+</body>
+</html>

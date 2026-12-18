@@ -1,0 +1,1636 @@
+{
+ "generated": "2026-12-14 04:52:07 IST",
+ "system_before": {
+  "machine": "Apple M4",
+  "macos": "27.2.1",
+  "python": "3.13.4",
+  "memory_gb": 16.0,
+  "available_memory_mb": 8539,
+  "power": "AC",
+  "low_power_mode": false,
+  "load_average": [
+   3.12,
+   4.55,
+   5.05
+  ]
+ },
+ "depth": [
+  {
+   "model": "depth-anything-v2-small-coreml-f16",
+   "options": {
+    "compute_units": "ALL"
+   },
+   "init_ms": 7040.1,
+   "images": {
+    "portrait_tree": {
+     "shape": [
+      751,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      6,
+      518,
+      380
+     ],
+     "finite": true,
+     "min": -0.09996232390403748,
+     "max": 1.0001200437545776,
+     "n": 10,
+     "median_ms": 23.21,
+     "mean_ms": 23.16,
+     "min_ms": 22.54,
+     "max_ms": 23.87,
+     "p95_ms": 23.87
+    },
+    "portrait_car": {
+     "shape": [
+      1024,
+      683
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      128,
+      0,
+      261,
+      392
+     ],
+     "finite": true,
+     "min": 0.012139517813920975,
+     "max": 0.9203336834907532,
+     "n": 10,
+     "median_ms": 22.54,
+     "mean_ms": 22.54,
+     "min_ms": 22.43,
+     "max_ms": 22.65,
+     "p95_ms": 22.65
+    },
+    "architecture_concert_hall": {
+     "shape": [
+      800,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      8,
+      0,
+      502,
+      392
+     ],
+     "finite": true,
+     "min": -0.12569496035575867,
+     "max": 1.002120018005371,
+     "n": 10,
+     "median_ms": 22.95,
+     "mean_ms": 22.98,
+     "min_ms": 22.74,
+     "max_ms": 23.45,
+     "p95_ms": 23.45
+    },
+    "desk": {
+     "shape": [
+      681,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      24,
+      518,
+      344
+     ],
+     "finite": true,
+     "min": 0.1105375736951828,
+     "max": 1.0944020748138428,
+     "n": 10,
+     "median_ms": 22.53,
+     "mean_ms": 22.6,
+     "min_ms": 22.45,
+     "max_ms": 22.83,
+     "p95_ms": 22.83
+    },
+    "thin_bicycles": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      23,
+      518,
+      346
+     ],
+     "finite": true,
+     "min": -0.02180599980056286,
+     "max": 1.0007895231246948,
+     "n": 10,
+     "median_ms": 22.53,
+     "mean_ms": 22.53,
+     "min_ms": 22.46,
+     "max_ms": 22.61,
+     "p95_ms": 22.61
+    },
+    "hair_splayed": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      23,
+      518,
+      346
+     ],
+     "finite": true,
+     "min": 0.21707038581371307,
+     "max": 0.9634795784950256,
+     "n": 10,
+     "median_ms": 22.49,
+     "mean_ms": 22.49,
+     "min_ms": 22.36,
+     "max_ms": 22.59,
+     "p95_ms": 22.59
+    }
+   },
+   "first_inference_ms": 40.1,
+   "warm": {
+    "n": 60,
+    "median_ms": 22.56,
+    "mean_ms": 22.72,
+    "min_ms": 22.36,
+    "max_ms": 23.87,
+    "p95_ms": 23.29
+   },
+   "peak_rss_mb": 925.3,
+   "tag": "depth-anything-v2-small-coreml-f16__ALL"
+  },
+  {
+   "model": "depth-anything-v2-small-coreml-f16",
+   "options": {
+    "compute_units": "CPU_ONLY"
+   },
+   "init_ms": 575.8,
+   "images": {
+    "portrait_tree": {
+     "shape": [
+      751,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      6,
+      518,
+      380
+     ],
+     "finite": true,
+     "min": -0.09612548351287842,
+     "max": 1.0005346536636353,
+     "n": 10,
+     "median_ms": 48.67,
+     "mean_ms": 49.33,
+     "min_ms": 48.36,
+     "max_ms": 51.76,
+     "p95_ms": 51.76
+    },
+    "portrait_car": {
+     "shape": [
+      1024,
+      683
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      128,
+      0,
+      261,
+      392
+     ],
+     "finite": true,
+     "min": 0.018222393468022346,
+     "max": 0.9214913845062256,
+     "n": 10,
+     "median_ms": 48.52,
+     "mean_ms": 48.54,
+     "min_ms": 48.27,
+     "max_ms": 48.75,
+     "p95_ms": 48.75
+    },
+    "architecture_concert_hall": {
+     "shape": [
+      800,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      8,
+      0,
+      502,
+      392
+     ],
+     "finite": true,
+     "min": -0.12615717947483063,
+     "max": 1.0020099878311157,
+     "n": 10,
+     "median_ms": 48.42,
+     "mean_ms": 48.47,
+     "min_ms": 48.16,
+     "max_ms": 48.96,
+     "p95_ms": 48.96
+    },
+    "desk": {
+     "shape": [
+      681,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      24,
+      518,
+      344
+     ],
+     "finite": true,
+     "min": 0.12752708792686462,
+     "max": 1.0936745405197144,
+     "n": 10,
+     "median_ms": 50.26,
+     "mean_ms": 49.95,
+     "min_ms": 48.59,
+     "max_ms": 50.88,
+     "p95_ms": 50.88
+    },
+    "thin_bicycles": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      23,
+      518,
+      346
+     ],
+     "finite": true,
+     "min": -0.0205733310431242,
+     "max": 1.0007195472717285,
+     "n": 10,
+     "median_ms": 50.2,
+     "mean_ms": 50.21,
+     "min_ms": 49.52,
+     "max_ms": 51.16,
+     "p95_ms": 51.16
+    },
+    "hair_splayed": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      23,
+      518,
+      346
+     ],
+     "finite": true,
+     "min": 0.22054991126060486,
+     "max": 0.9659424424171448,
+     "n": 10,
+     "median_ms": 54.51,
+     "mean_ms": 54.49,
+     "min_ms": 50.11,
+     "max_ms": 59.9,
+     "p95_ms": 59.9
+    }
+   },
+   "first_inference_ms": 66.2,
+   "warm": {
+    "n": 60,
+    "median_ms": 49.36,
+    "mean_ms": 50.17,
+    "min_ms": 48.16,
+    "max_ms": 59.9,
+    "p95_ms": 55.68
+   },
+   "peak_rss_mb": 992.3,
+   "tag": "depth-anything-v2-small-coreml-f16__CPU_ONLY"
+  },
+  {
+   "model": "depth-anything-v2-small-coreml-f16p6",
+   "options": {
+    "compute_units": "ALL"
+   },
+   "init_ms": 3646.8,
+   "images": {
+    "portrait_tree": {
+     "shape": [
+      751,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      6,
+      518,
+      380
+     ],
+     "finite": true,
+     "min": -0.08935524523258209,
+     "max": 1.0002256631851196,
+     "n": 10,
+     "median_ms": 22.87,
+     "mean_ms": 23.02,
+     "min_ms": 22.21,
+     "max_ms": 23.6,
+     "p95_ms": 23.6
+    },
+    "portrait_car": {
+     "shape": [
+      1024,
+      683
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      128,
+      0,
+      261,
+      392
+     ],
+     "finite": true,
+     "min": 0.06398247927427292,
+     "max": 0.9118916392326355,
+     "n": 10,
+     "median_ms": 23.33,
+     "mean_ms": 22.95,
+     "min_ms": 21.27,
+     "max_ms": 23.83,
+     "p95_ms": 23.83
+    },
+    "architecture_concert_hall": {
+     "shape": [
+      800,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      8,
+      0,
+      502,
+      392
+     ],
+     "finite": true,
+     "min": -0.12381507456302643,
+     "max": 1.0021896362304688,
+     "n": 10,
+     "median_ms": 23.62,
+     "mean_ms": 23.83,
+     "min_ms": 22.77,
+     "max_ms": 25.51,
+     "p95_ms": 25.51
+    },
+    "desk": {
+     "shape": [
+      681,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      24,
+      518,
+      344
+     ],
+     "finite": true,
+     "min": 0.0941494032740593,
+     "max": 1.0922057628631592,
+     "n": 10,
+     "median_ms": 22.82,
+     "mean_ms": 22.8,
+     "min_ms": 21.63,
+     "max_ms": 23.6,
+     "p95_ms": 23.6
+    },
+    "thin_bicycles": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      23,
+      518,
+      346
+     ],
+     "finite": true,
+     "min": -0.017447227612137794,
+     "max": 0.9989818930625916,
+     "n": 10,
+     "median_ms": 22.72,
+     "mean_ms": 22.63,
+     "min_ms": 21.78,
+     "max_ms": 23.51,
+     "p95_ms": 23.51
+    },
+    "hair_splayed": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      23,
+      518,
+      346
+     ],
+     "finite": true,
+     "min": 0.22760935127735138,
+     "max": 0.9606775641441345,
+     "n": 10,
+     "median_ms": 22.86,
+     "mean_ms": 22.79,
+     "min_ms": 22.04,
+     "max_ms": 23.63,
+     "p95_ms": 23.63
+    }
+   },
+   "first_inference_ms": 79.5,
+   "warm": {
+    "n": 60,
+    "median_ms": 22.98,
+    "mean_ms": 23.0,
+    "min_ms": 21.27,
+    "max_ms": 25.51,
+    "p95_ms": 24.22
+   },
+   "peak_rss_mb": 926.8,
+   "tag": "depth-anything-v2-small-coreml-f16p6__ALL"
+  },
+  {
+   "model": "depth-anything-v2-small-coreml-f32",
+   "options": {
+    "compute_units": "ALL"
+   },
+   "init_ms": 896.3,
+   "images": {
+    "portrait_tree": {
+     "shape": [
+      751,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      6,
+      518,
+      380
+     ],
+     "finite": true,
+     "min": -0.09729267656803131,
+     "max": 1.0001990795135498,
+     "n": 10,
+     "median_ms": 50.24,
+     "mean_ms": 50.18,
+     "min_ms": 49.66,
+     "max_ms": 50.5,
+     "p95_ms": 50.5
+    },
+    "portrait_car": {
+     "shape": [
+      1024,
+      683
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      128,
+      0,
+      261,
+      392
+     ],
+     "finite": true,
+     "min": 0.009872782975435257,
+     "max": 0.9202625751495361,
+     "n": 10,
+     "median_ms": 50.15,
+     "mean_ms": 50.06,
+     "min_ms": 49.61,
+     "max_ms": 50.32,
+     "p95_ms": 50.32
+    },
+    "architecture_concert_hall": {
+     "shape": [
+      800,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      8,
+      0,
+      502,
+      392
+     ],
+     "finite": true,
+     "min": -0.12560681998729706,
+     "max": 1.0020089149475098,
+     "n": 10,
+     "median_ms": 50.1,
+     "mean_ms": 50.07,
+     "min_ms": 49.57,
+     "max_ms": 50.37,
+     "p95_ms": 50.37
+    },
+    "desk": {
+     "shape": [
+      681,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      24,
+      518,
+      344
+     ],
+     "finite": true,
+     "min": 0.11531932651996613,
+     "max": 1.0971397161483765,
+     "n": 10,
+     "median_ms": 50.57,
+     "mean_ms": 50.49,
+     "min_ms": 50.05,
+     "max_ms": 50.88,
+     "p95_ms": 50.88
+    },
+    "thin_bicycles": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      23,
+      518,
+      346
+     ],
+     "finite": true,
+     "min": -0.021907571703195572,
+     "max": 1.0007356405258179,
+     "n": 10,
+     "median_ms": 49.98,
+     "mean_ms": 50.0,
+     "min_ms": 49.4,
+     "max_ms": 50.7,
+     "p95_ms": 50.7
+    },
+    "hair_splayed": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      518,
+      392
+     ],
+     "content_box": [
+      0,
+      23,
+      518,
+      346
+     ],
+     "finite": true,
+     "min": 0.21756155788898468,
+     "max": 0.9644457697868347,
+     "n": 10,
+     "median_ms": 50.57,
+     "mean_ms": 50.41,
+     "min_ms": 49.52,
+     "max_ms": 50.93,
+     "p95_ms": 50.93
+    }
+   },
+   "first_inference_ms": 179.8,
+   "warm": {
+    "n": 60,
+    "median_ms": 50.14,
+    "mean_ms": 50.2,
+    "min_ms": 49.4,
+    "max_ms": 50.93,
+    "p95_ms": 50.87
+   },
+   "peak_rss_mb": 1049.9,
+   "tag": "depth-anything-v2-small-coreml-f32__ALL"
+  },
+  {
+   "model": "depth-anything-v2-small-onnx-fp32",
+   "options": {
+    "providers": [
+     "CPUExecutionProvider"
+    ]
+   },
+   "init_ms": 195.8,
+   "images": {
+    "portrait_tree": {
+     "shape": [
+      751,
+      1024
+     ],
+     "model_input": [
+      714,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      714,
+      518
+     ],
+     "finite": true,
+     "min": -0.5804444551467896,
+     "max": 5.962669372558594,
+     "n": 10,
+     "median_ms": 348.0,
+     "mean_ms": 347.52,
+     "min_ms": 337.85,
+     "max_ms": 354.27,
+     "p95_ms": 354.27
+    },
+    "portrait_car": {
+     "shape": [
+      1024,
+      683
+     ],
+     "model_input": [
+      518,
+      784
+     ],
+     "content_box": [
+      0,
+      0,
+      518,
+      784
+     ],
+     "finite": true,
+     "min": -0.3694712519645691,
+     "max": 9.214120864868164,
+     "n": 10,
+     "median_ms": 406.7,
+     "mean_ms": 409.46,
+     "min_ms": 400.9,
+     "max_ms": 420.51,
+     "p95_ms": 420.51
+    },
+    "architecture_concert_hall": {
+     "shape": [
+      800,
+      1024
+     ],
+     "model_input": [
+      672,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      672,
+      518
+     ],
+     "finite": true,
+     "min": -0.34626853466033936,
+     "max": 5.308194637298584,
+     "n": 10,
+     "median_ms": 337.14,
+     "mean_ms": 338.51,
+     "min_ms": 327.36,
+     "max_ms": 352.0,
+     "p95_ms": 352.0
+    },
+    "desk": {
+     "shape": [
+      681,
+      1024
+     ],
+     "model_input": [
+      784,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      784,
+      518
+     ],
+     "finite": true,
+     "min": 0.33943086862564087,
+     "max": 6.589041233062744,
+     "n": 10,
+     "median_ms": 435.21,
+     "mean_ms": 432.81,
+     "min_ms": 414.0,
+     "max_ms": 441.87,
+     "p95_ms": 441.87
+    },
+    "thin_bicycles": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      784,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      784,
+      518
+     ],
+     "finite": true,
+     "min": -0.16406241059303284,
+     "max": 5.562111854553223,
+     "n": 10,
+     "median_ms": 420.42,
+     "mean_ms": 421.47,
+     "min_ms": 410.47,
+     "max_ms": 442.37,
+     "p95_ms": 442.37
+    },
+    "hair_splayed": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      784,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      784,
+      518
+     ],
+     "finite": true,
+     "min": 0.6512752771377563,
+     "max": 5.453755855560303,
+     "n": 10,
+     "median_ms": 439.83,
+     "mean_ms": 437.14,
+     "min_ms": 421.66,
+     "max_ms": 449.01,
+     "p95_ms": 449.01
+    }
+   },
+   "first_inference_ms": 351.8,
+   "warm": {
+    "n": 60,
+    "median_ms": 414.38,
+    "mean_ms": 397.82,
+    "min_ms": 327.36,
+    "max_ms": 449.01,
+    "p95_ms": 442.37
+   },
+   "peak_rss_mb": 1560.5,
+   "tag": "depth-anything-v2-small-onnx-fp32__CPUExecutionProvider"
+  },
+  {
+   "model": "depth-anything-v2-small-onnx-fp16",
+   "options": {
+    "providers": [
+     "CPUExecutionProvider"
+    ]
+   },
+   "init_ms": 156.6,
+   "images": {
+    "portrait_tree": {
+     "shape": [
+      751,
+      1024
+     ],
+     "model_input": [
+      714,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      714,
+      518
+     ],
+     "finite": true,
+     "min": -0.5797955989837646,
+     "max": 5.965478897094727,
+     "n": 10,
+     "median_ms": 539.78,
+     "mean_ms": 533.82,
+     "min_ms": 512.12,
+     "max_ms": 551.34,
+     "p95_ms": 551.34
+    },
+    "portrait_car": {
+     "shape": [
+      1024,
+      683
+     ],
+     "model_input": [
+      518,
+      784
+     ],
+     "content_box": [
+      0,
+      0,
+      518,
+      784
+     ],
+     "finite": true,
+     "min": -0.3694077730178833,
+     "max": 9.220410346984863,
+     "n": 10,
+     "median_ms": 617.69,
+     "mean_ms": 613.56,
+     "min_ms": 585.0,
+     "max_ms": 644.94,
+     "p95_ms": 644.94
+    },
+    "architecture_concert_hall": {
+     "shape": [
+      800,
+      1024
+     ],
+     "model_input": [
+      672,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      672,
+      518
+     ],
+     "finite": true,
+     "min": -0.34645524621009827,
+     "max": 5.309246063232422,
+     "n": 10,
+     "median_ms": 483.26,
+     "mean_ms": 492.97,
+     "min_ms": 477.6,
+     "max_ms": 530.15,
+     "p95_ms": 530.15
+    },
+    "desk": {
+     "shape": [
+      681,
+      1024
+     ],
+     "model_input": [
+      784,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      784,
+      518
+     ],
+     "finite": true,
+     "min": 0.33889493346214294,
+     "max": 6.590340614318848,
+     "n": 10,
+     "median_ms": 636.39,
+     "mean_ms": 633.73,
+     "min_ms": 604.55,
+     "max_ms": 654.92,
+     "p95_ms": 654.92
+    },
+    "thin_bicycles": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      784,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      784,
+      518
+     ],
+     "finite": true,
+     "min": -0.16281889379024506,
+     "max": 5.563938140869141,
+     "n": 10,
+     "median_ms": 622.19,
+     "mean_ms": 623.09,
+     "min_ms": 599.16,
+     "max_ms": 646.85,
+     "p95_ms": 646.85
+    },
+    "hair_splayed": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      784,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      784,
+      518
+     ],
+     "finite": true,
+     "min": 0.6529125571250916,
+     "max": 5.458309650421143,
+     "n": 10,
+     "median_ms": 614.36,
+     "mean_ms": 615.35,
+     "min_ms": 602.25,
+     "max_ms": 631.09,
+     "p95_ms": 631.09
+    }
+   },
+   "first_inference_ms": 528.6,
+   "warm": {
+    "n": 60,
+    "median_ms": 608.9,
+    "mean_ms": 585.42,
+    "min_ms": 477.6,
+    "max_ms": 654.92,
+    "p95_ms": 644.94
+   },
+   "peak_rss_mb": 1615.8,
+   "tag": "depth-anything-v2-small-onnx-fp16__CPUExecutionProvider"
+  },
+  {
+   "model": "depth-anything-v2-small-onnx-fp32",
+   "options": {
+    "providers": [
+     "CoreMLExecutionProvider",
+     "CPUExecutionProvider"
+    ]
+   },
+   "init_ms": 1179.7,
+   "images": {
+    "portrait_tree": {
+     "shape": [
+      751,
+      1024
+     ],
+     "model_input": [
+      714,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      714,
+      518
+     ],
+     "finite": true,
+     "min": -0.5804429054260254,
+     "max": 5.962671279907227,
+     "n": 10,
+     "median_ms": 1084.42,
+     "mean_ms": 1127.1,
+     "min_ms": 1026.28,
+     "max_ms": 1298.66,
+     "p95_ms": 1298.66
+    },
+    "portrait_car": {
+     "shape": [
+      1024,
+      683
+     ],
+     "model_input": [
+      518,
+      784
+     ],
+     "content_box": [
+      0,
+      0,
+      518,
+      784
+     ],
+     "finite": true,
+     "min": -0.3694709241390228,
+     "max": 9.214115142822266,
+     "n": 10,
+     "median_ms": 1692.75,
+     "mean_ms": 1708.44,
+     "min_ms": 1322.9,
+     "max_ms": 2075.94,
+     "p95_ms": 2075.94
+    },
+    "architecture_concert_hall": {
+     "shape": [
+      800,
+      1024
+     ],
+     "model_input": [
+      672,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      672,
+      518
+     ],
+     "finite": true,
+     "min": -0.3462688624858856,
+     "max": 5.308190822601318,
+     "n": 10,
+     "median_ms": 1216.66,
+     "mean_ms": 1247.34,
+     "min_ms": 1025.48,
+     "max_ms": 1515.63,
+     "p95_ms": 1515.63
+    },
+    "desk": {
+     "shape": [
+      681,
+      1024
+     ],
+     "model_input": [
+      784,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      784,
+      518
+     ],
+     "finite": true,
+     "min": 0.3394313454627991,
+     "max": 6.5890421867370605,
+     "n": 10,
+     "median_ms": 1928.06,
+     "mean_ms": 1901.9,
+     "min_ms": 1296.64,
+     "max_ms": 2822.88,
+     "p95_ms": 2822.88
+    },
+    "thin_bicycles": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      784,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      784,
+      518
+     ],
+     "finite": true,
+     "min": -0.1640615016222,
+     "max": 5.562111854553223,
+     "n": 10,
+     "median_ms": 1946.43,
+     "mean_ms": 1966.72,
+     "min_ms": 1478.77,
+     "max_ms": 2326.18,
+     "p95_ms": 2326.18
+    },
+    "hair_splayed": {
+     "shape": [
+      683,
+      1024
+     ],
+     "model_input": [
+      784,
+      518
+     ],
+     "content_box": [
+      0,
+      0,
+      784,
+      518
+     ],
+     "finite": true,
+     "min": 0.6512759923934937,
+     "max": 5.453754425048828,
+     "n": 10,
+     "median_ms": 2016.18,
+     "mean_ms": 1964.66,
+     "min_ms": 1482.11,
+     "max_ms": 2167.15,
+     "p95_ms": 2167.15
+    }
+   },
+   "first_inference_ms": 2693.1,
+   "warm": {
+    "n": 60,
+    "median_ms": 1692.75,
+    "mean_ms": 1652.69,
+    "min_ms": 1025.48,
+    "max_ms": 2822.88,
+    "p95_ms": 2229.4
+   },
+   "peak_rss_mb": 8298.6,
+   "tag": "depth-anything-v2-small-onnx-fp32__CoreMLExecutionProvider+CPUExecutionProvider"
+  }
+ ],
+ "inpainting": [
+  {
+   "model": "lama-onnx-fp32-carve",
+   "init_ms": 2006.2,
+   "out_scale": 255.0,
+   "cases": {
+    "desk__block__512x512": {
+     "outside_mask_mean_abs_diff": 0.0,
+     "n": 3,
+     "median_ms": 1707.17,
+     "mean_ms": 1708.77,
+     "min_ms": 1658.66,
+     "max_ms": 1760.48,
+     "p95_ms": null
+    },
+    "desk__band__512x512": {
+     "outside_mask_mean_abs_diff": 0.0,
+     "n": 3,
+     "median_ms": 1713.38,
+     "mean_ms": 1789.89,
+     "min_ms": 1668.08,
+     "max_ms": 1988.21,
+     "p95_ms": null
+    },
+    "architecture_concert_hall__block__512x512": {
+     "outside_mask_mean_abs_diff": 0.0,
+     "n": 3,
+     "median_ms": 1585.31,
+     "mean_ms": 1595.32,
+     "min_ms": 1526.88,
+     "max_ms": 1673.78,
+     "p95_ms": null
+    },
+    "architecture_concert_hall__band__512x512": {
+     "outside_mask_mean_abs_diff": 0.0,
+     "n": 3,
+     "median_ms": 1666.95,
+     "mean_ms": 1750.57,
+     "min_ms": 1637.13,
+     "max_ms": 1947.63,
+     "p95_ms": null
+    },
+    "portrait_tree__block__512x512": {
+     "outside_mask_mean_abs_diff": 0.0,
+     "n": 3,
+     "median_ms": 1708.95,
+     "mean_ms": 1709.06,
+     "min_ms": 1691.62,
+     "max_ms": 1726.59,
+     "p95_ms": null
+    },
+    "portrait_tree__band__512x512": {
+     "outside_mask_mean_abs_diff": 0.0,
+     "n": 3,
+     "median_ms": 1698.95,
+     "mean_ms": 1672.75,
+     "min_ms": 1599.25,
+     "max_ms": 1720.05,
+     "p95_ms": null
+    },
+    "landscape_lake__block__512x512": {
+     "outside_mask_mean_abs_diff": 0.0,
+     "n": 3,
+     "median_ms": 1730.76,
+     "mean_ms": 1720.57,
+     "min_ms": 1660.77,
+     "max_ms": 1770.18,
+     "p95_ms": null
+    },
+    "landscape_lake__band__512x512": {
+     "outside_mask_mean_abs_diff": 0.0,
+     "n": 3,
+     "median_ms": 1718.42,
+     "mean_ms": 1712.45,
+     "min_ms": 1557.33,
+     "max_ms": 1861.61,
+     "p95_ms": null
+    }
+   },
+   "first_inference_ms": 1913.3,
+   "warm": {
+    "n": 24,
+    "median_ms": 1703.06,
+    "mean_ms": 1707.42,
+    "min_ms": 1526.88,
+    "max_ms": 1988.21,
+    "p95_ms": 1947.63
+   },
+   "peak_rss_mb": 1353.0,
+   "tag": "lama-onnx-fp32-carve"
+  },
+  {
+   "model": "lama-onnx-512-int8-gronimo",
+   "init_ms": 1172.7,
+   "out_scale": 1.0,
+   "cases": {
+    "desk__block__512x512": {
+     "outside_mask_mean_abs_diff": 1.68,
+     "n": 3,
+     "median_ms": 963.37,
+     "mean_ms": 960.95,
+     "min_ms": 917.85,
+     "max_ms": 1001.61,
+     "p95_ms": null
+    },
+    "desk__band__512x512": {
+     "outside_mask_mean_abs_diff": 1.76,
+     "n": 3,
+     "median_ms": 851.15,
+     "mean_ms": 879.41,
+     "min_ms": 843.49,
+     "max_ms": 943.58,
+     "p95_ms": null
+    },
+    "architecture_concert_hall__block__512x512": {
+     "outside_mask_mean_abs_diff": 2.32,
+     "n": 3,
+     "median_ms": 1104.34,
+     "mean_ms": 1138.73,
+     "min_ms": 1098.76,
+     "max_ms": 1213.09,
+     "p95_ms": null
+    },
+    "architecture_concert_hall__band__512x512": {
+     "outside_mask_mean_abs_diff": 2.33,
+     "n": 3,
+     "median_ms": 943.88,
+     "mean_ms": 928.17,
+     "min_ms": 864.63,
+     "max_ms": 976.0,
+     "p95_ms": null
+    },
+    "portrait_tree__block__512x512": {
+     "outside_mask_mean_abs_diff": 1.69,
+     "n": 3,
+     "median_ms": 950.59,
+     "mean_ms": 952.89,
+     "min_ms": 943.6,
+     "max_ms": 964.49,
+     "p95_ms": null
+    },
+    "portrait_tree__band__512x512": {
+     "outside_mask_mean_abs_diff": 1.7,
+     "n": 3,
+     "median_ms": 959.42,
+     "mean_ms": 955.65,
+     "min_ms": 937.14,
+     "max_ms": 970.37,
+     "p95_ms": null
+    },
+    "landscape_lake__block__512x512": {
+     "outside_mask_mean_abs_diff": 3.73,
+     "n": 3,
+     "median_ms": 940.55,
+     "mean_ms": 928.08,
+     "min_ms": 876.43,
+     "max_ms": 967.25,
+     "p95_ms": null
+    },
+    "landscape_lake__band__512x512": {
+     "outside_mask_mean_abs_diff": 3.83,
+     "n": 3,
+     "median_ms": 985.66,
+     "mean_ms": 988.49,
+     "min_ms": 982.43,
+     "max_ms": 997.36,
+     "p95_ms": null
+    }
+   },
+   "first_inference_ms": 979.3,
+   "warm": {
+    "n": 24,
+    "median_ms": 961.4,
+    "mean_ms": 966.54,
+    "min_ms": 843.49,
+    "max_ms": 1213.09,
+    "p95_ms": 1104.34
+   },
+   "peak_rss_mb": 1580.2,
+   "tag": "lama-onnx-512-int8-gronimo"
+  },
+  {
+   "model": "lama-onnx-fp16w-gronimo",
+   "init_ms": 888.4,
+   "out_scale": 1.0,
+   "cases": {
+    "desk__block__512x512": {
+     "outside_mask_mean_abs_diff": 1.33,
+     "n": 3,
+     "median_ms": 2595.73,
+     "mean_ms": 2607.36,
+     "min_ms": 2561.53,
+     "max_ms": 2664.83,
+     "p95_ms": null
+    },
+    "desk__band__512x512": {
+     "outside_mask_mean_abs_diff": 1.41,
+     "n": 3,
+     "median_ms": 2716.4,
+     "mean_ms": 2702.67,
+     "min_ms": 2613.4,
+     "max_ms": 2778.23,
+     "p95_ms": null
+    },
+    "architecture_concert_hall__block__512x512": {
+     "outside_mask_mean_abs_diff": 1.37,
+     "n": 3,
+     "median_ms": 2790.27,
+     "mean_ms": 2824.21,
+     "min_ms": 2709.35,
+     "max_ms": 2973.02,
+     "p95_ms": null
+    },
+    "architecture_concert_hall__band__512x512": {
+     "outside_mask_mean_abs_diff": 1.37,
+     "n": 3,
+     "median_ms": 3349.3,
+     "mean_ms": 3198.73,
+     "min_ms": 2847.15,
+     "max_ms": 3399.74,
+     "p95_ms": null
+    },
+    "portrait_tree__block__512x512": {
+     "outside_mask_mean_abs_diff": 1.31,
+     "n": 3,
+     "median_ms": 3300.46,
+     "mean_ms": 3293.95,
+     "min_ms": 3262.31,
+     "max_ms": 3319.09,
+     "p95_ms": null
+    },
+    "portrait_tree__band__512x512": {
+     "outside_mask_mean_abs_diff": 1.32,
+     "n": 3,
+     "median_ms": 3381.16,
+     "mean_ms": 3561.41,
+     "min_ms": 3354.66,
+     "max_ms": 3948.41,
+     "p95_ms": null
+    },
+    "landscape_lake__block__512x512": {
+     "outside_mask_mean_abs_diff": 2.88,
+     "n": 3,
+     "median_ms": 3438.18,
+     "mean_ms": 3451.35,
+     "min_ms": 3402.2,
+     "max_ms": 3513.68,
+     "p95_ms": null
+    },
+    "landscape_lake__band__512x512": {
+     "outside_mask_mean_abs_diff": 3.06,
+     "n": 3,
+     "median_ms": 3461.47,
+     "mean_ms": 3461.77,
+     "min_ms": 3309.55,
+     "max_ms": 3614.29,
+     "p95_ms": null
+    },
+    "desk__block__1024x681": {
+     "outside_mask_mean_abs_diff": 1.38,
+     "n": 3,
+     "median_ms": 15564.16,
+     "mean_ms": 15347.5,
+     "min_ms": 14565.96,
+     "max_ms": 15912.37,
+     "p95_ms": null
+    },
+    "desk__band__1024x681": {
+     "outside_mask_mean_abs_diff": 1.43,
+     "n": 3,
+     "median_ms": 13832.86,
+     "mean_ms": 13836.62,
+     "min_ms": 13688.71,
+     "max_ms": 13988.29,
+     "p95_ms": null
+    },
+    "architecture_concert_hall__block__1024x800": {
+     "outside_mask_mean_abs_diff": 1.31,
+     "n": 3,
+     "median_ms": 14478.02,
+     "mean_ms": 14535.98,
+     "min_ms": 14315.07,
+     "max_ms": 14814.84,
+     "p95_ms": null
+    },
+    "architecture_concert_hall__band__1024x800": {
+     "outside_mask_mean_abs_diff": 1.3,
+     "n": 3,
+     "median_ms": 14524.19,
+     "mean_ms": 14584.12,
+     "min_ms": 14376.78,
+     "max_ms": 14851.4,
+     "p95_ms": null
+    },
+    "portrait_tree__block__1024x751": {
+     "outside_mask_mean_abs_diff": 1.19,
+     "n": 3,
+     "median_ms": 14226.27,
+     "mean_ms": 14335.09,
+     "min_ms": 14023.79,
+     "max_ms": 14755.2,
+     "p95_ms": null
+    },
+    "portrait_tree__band__1024x751": {
+     "outside_mask_mean_abs_diff": 1.19,
+     "n": 3,
+     "median_ms": 14540.9,
+     "mean_ms": 14568.48,
+     "min_ms": 14514.58,
+     "max_ms": 14649.97,
+     "p95_ms": null
+    },
+    "landscape_lake__block__1024x680": {
+     "outside_mask_mean_abs_diff": 3.0,
+     "n": 3,
+     "median_ms": 13873.85,
+     "mean_ms": 13911.87,
+     "min_ms": 13734.19,
+     "max_ms": 14127.58,
+     "p95_ms": null
+    },
+    "landscape_lake__band__1024x680": {
+     "outside_mask_mean_abs_diff": 3.18,
+     "n": 3,
+     "median_ms": 13768.42,
+     "mean_ms": 14181.53,
+     "min_ms": 13752.42,
+     "max_ms": 15023.76,
+     "p95_ms": null
+    }
+   },
+   "first_inference_ms": 2654.9,
+   "warm": {
+    "n": 48,
+    "median_ms": 8818.56,
+    "mean_ms": 8775.17,
+    "min_ms": 2561.53,
+    "max_ms": 15912.37,
+    "p95_ms": 15023.76
+   },
+   "peak_rss_mb": 2894.4,
+   "tag": "lama-onnx-fp16w-gronimo"
+  }
+ ],
+ "depth_quality": {
+  "depth-anything-v2-small-coreml-f16__ALL": {
+   "nmae_vs_onnx_fp32": 0.043,
+   "edge_strength_ratio": 0.756
+  },
+  "depth-anything-v2-small-coreml-f16__CPU_ONLY": {
+   "nmae_vs_onnx_fp32": 0.0432,
+   "edge_strength_ratio": 0.755
+  },
+  "depth-anything-v2-small-coreml-f16p6__ALL": {
+   "nmae_vs_onnx_fp32": 0.0418,
+   "edge_strength_ratio": 0.741
+  },
+  "depth-anything-v2-small-coreml-f32__ALL": {
+   "nmae_vs_onnx_fp32": 0.0429,
+   "edge_strength_ratio": 0.755
+  },
+  "depth-anything-v2-small-onnx-fp32__CPUExecutionProvider": {
+   "nmae_vs_onnx_fp32": 0.0,
+   "edge_strength_ratio": 1.0
+  },
+  "depth-anything-v2-small-onnx-fp16__CPUExecutionProvider": {
+   "nmae_vs_onnx_fp32": 0.0002,
+   "edge_strength_ratio": 1.0
+  },
+  "depth-anything-v2-small-onnx-fp32__CoreMLExecutionProvider+CPUExecutionProvider": {
+   "nmae_vs_onnx_fp32": 0.0,
+   "edge_strength_ratio": 1.0
+  }
+ },
+ "inpaint_quality": {
+  "lama-onnx-fp32-carve": {
+   "mask_mean_abs_diff_vs_carve_fp32": 0.0,
+   "mean_rgb_shift_in_mask": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "magenta_pixel_fraction": 5e-05,
+   "magenta_fraction_reference": 5e-05
+  },
+  "lama-onnx-512-int8-gronimo": {
+   "mask_mean_abs_diff_vs_carve_fp32": 2.5,
+   "mean_rgb_shift_in_mask": [
+    2.23,
+    1.31,
+    -0.38
+   ],
+   "magenta_pixel_fraction": 7e-05,
+   "magenta_fraction_reference": 5e-05
+  },
+  "lama-onnx-fp16w-gronimo": {
+   "mask_mean_abs_diff_vs_carve_fp32": 0.15,
+   "mean_rgb_shift_in_mask": [
+    -0.01,
+    -0.01,
+    -0.0
+   ],
+   "magenta_pixel_fraction": 5e-05,
+   "magenta_fraction_reference": 5e-05
+  }
+ },
+ "system_after": {
+  "machine": "Apple M4",
+  "macos": "27.2.1",
+  "python": "3.13.4",
+  "memory_gb": 16.0,
+  "available_memory_mb": 7827,
+  "power": "AC",
+  "low_power_mode": false,
+  "load_average": [
+   5.66,
+   5.6,
+   5.73
+  ]
+ }
+}

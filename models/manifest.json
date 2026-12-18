@@ -1,0 +1,246 @@
+{
+ "schema": 1,
+ "note": "Weights are downloaded by scripts/download_models.py from the pinned Hugging Face revisions and verified by SHA-256. They are not redistributed in this repository. 'selected' marks the default pair; the others are benchmark candidates (--candidates).",
+ "models": [
+  {
+   "id": "depth-anything-v2-small-coreml-f16",
+   "role": "depth",
+   "selected": false,
+   "name": "Depth Anything V2 Small",
+   "variant": "DepthAnythingV2SmallF16",
+   "precision": "float16 weights / float16 activations",
+   "runtime": "Core ML (coremltools 9.0 predict on macOS)",
+   "parameters": "24.8M (model card)",
+   "repo": "apple/coreml-depth-anything-v2-small",
+   "revision": "cfef6f6f2a70783dedc0bfae40cecbc2052285d3",
+   "files": [
+    {
+     "path": "DepthAnythingV2SmallF16.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+     "size": 399433,
+     "sha256": "44ac97a3efcfd52113183fb2862ff59cd0368e9ec2e30a90a54980dd11407042"
+    },
+    {
+     "path": "DepthAnythingV2SmallF16.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+     "size": 49419072,
+     "sha256": "fa60d9b6a155734f59029ebb882fd54e549bfaee3539c1a9cbd2cbbab64a0fed"
+    },
+    {
+     "path": "DepthAnythingV2SmallF16.mlpackage/Manifest.json",
+     "size": 617,
+     "sha256": "2883ae290c48fe916dc5ececac03a7d847fa277165a49ef5652fa1d2b9cb55f7"
+    }
+   ],
+   "local_path": "models/depth/DepthAnythingV2SmallF16.mlpackage",
+   "input": "inspected at load time (see benchmarks)",
+   "note": "Apple-reported abs-rel 0.0089 vs PyTorch fp32",
+   "license": "Apache-2.0",
+   "license_url": "https://huggingface.co/apple/coreml-depth-anything-v2-small",
+   "upstream_license": "Apache-2.0 (Depth-Anything-V2-Small only; Base/Large/Giant are CC-BY-NC-4.0)",
+   "upstream": "https://github.com/DepthAnything/Depth-Anything-V2",
+   "attribution": "Depth Anything V2 (Lihe Yang et al., 2024); Core ML conversion by Apple"
+  },
+  {
+   "id": "depth-anything-v2-small-coreml-f16p6",
+   "role": "depth",
+   "selected": false,
+   "name": "Depth Anything V2 Small",
+   "variant": "DepthAnythingV2SmallF16P6",
+   "precision": "6-bit palettized weights, float16 activations",
+   "runtime": "Core ML (coremltools 9.0 predict on macOS)",
+   "parameters": "24.8M (model card)",
+   "repo": "apple/coreml-depth-anything-v2-small",
+   "revision": "cfef6f6f2a70783dedc0bfae40cecbc2052285d3",
+   "files": [
+    {
+     "path": "DepthAnythingV2SmallF16P6.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+     "size": 416488,
+     "sha256": "ee53b8f7e1682a66857b5a3d54cf04a97d89a98cf7b5979b5d726aaf9c24ad70"
+    },
+    {
+     "path": "DepthAnythingV2SmallF16P6.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+     "size": 18621888,
+     "sha256": "3e9bcccc9e35ae6f9759551f481a3b77226510bd74536e059ee9780dda618381"
+    },
+    {
+     "path": "DepthAnythingV2SmallF16P6.mlpackage/Manifest.json",
+     "size": 617,
+     "sha256": "70e469c0359c89851bde4cdc1d89bf13fa06d4fccd8907b9b5f744e548ecaadf"
+    }
+   ],
+   "local_path": "models/depth/DepthAnythingV2SmallF16P6.mlpackage",
+   "input": "inspected at load time (see benchmarks)",
+   "note": "compressed variant",
+   "license": "Apache-2.0",
+   "license_url": "https://huggingface.co/apple/coreml-depth-anything-v2-small",
+   "upstream_license": "Apache-2.0 (Depth-Anything-V2-Small only; Base/Large/Giant are CC-BY-NC-4.0)",
+   "upstream": "https://github.com/DepthAnything/Depth-Anything-V2",
+   "attribution": "Depth Anything V2 (Lihe Yang et al., 2024); Core ML conversion by Apple"
+  },
+  {
+   "id": "depth-anything-v2-small-coreml-f32",
+   "role": "depth",
+   "selected": false,
+   "name": "Depth Anything V2 Small",
+   "variant": "DepthAnythingV2SmallF32",
+   "precision": "float32",
+   "runtime": "Core ML (coremltools 9.0 predict on macOS)",
+   "parameters": "24.8M (model card)",
+   "repo": "apple/coreml-depth-anything-v2-small",
+   "revision": "cfef6f6f2a70783dedc0bfae40cecbc2052285d3",
+   "files": [
+    {
+     "path": "DepthAnythingV2SmallF32.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+     "size": 366829,
+     "sha256": "dfd7fd461ab2544f4951e757a59d878d6af93b5544541ed534329d84e958f0c9"
+    },
+    {
+     "path": "DepthAnythingV2SmallF32.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+     "size": 98821504,
+     "sha256": "6b02236f9b6c8c4694904f89c0fc84c3b6175cde43f9f918f77948708c36b58d"
+    },
+    {
+     "path": "DepthAnythingV2SmallF32.mlpackage/Manifest.json",
+     "size": 617,
+     "sha256": "048f5f5fbc11cff5ee8ab21e3a97830b7e0aacab5404eff0b3ea198dd1a39336"
+    }
+   ],
+   "local_path": "models/depth/DepthAnythingV2SmallF32.mlpackage",
+   "input": "inspected at load time (see benchmarks)",
+   "note": "quality reference (abs-rel 0.0072 vs PyTorch fp32)",
+   "license": "Apache-2.0",
+   "license_url": "https://huggingface.co/apple/coreml-depth-anything-v2-small",
+   "upstream_license": "Apache-2.0 (Depth-Anything-V2-Small only; Base/Large/Giant are CC-BY-NC-4.0)",
+   "upstream": "https://github.com/DepthAnything/Depth-Anything-V2",
+   "attribution": "Depth Anything V2 (Lihe Yang et al., 2024); Core ML conversion by Apple"
+  },
+  {
+   "id": "depth-anything-v2-small-onnx-fp16",
+   "role": "depth",
+   "selected": false,
+   "name": "Depth Anything V2 Small",
+   "variant": "model_fp16.onnx",
+   "precision": "float16",
+   "runtime": "ONNX Runtime",
+   "parameters": "24.8M (model card)",
+   "repo": "onnx-community/depth-anything-v2-small",
+   "revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
+   "files": [
+    {
+     "path": "onnx/model_fp16.onnx",
+     "size": 49642442,
+     "sha256": "2df6223f206b5164e21f664ace61dabeb9bb6a49b8b5a3e00510b4807d0f5b04"
+    }
+   ],
+   "local_path": "models/depth/onnx/model_fp16.onnx",
+   "input": "dynamic: [1,3,H,W], H and W multiples of 14, ImageNet mean/std",
+   "license": "Apache-2.0",
+   "license_url": "https://huggingface.co/onnx-community/depth-anything-v2-small",
+   "upstream": "https://github.com/DepthAnything/Depth-Anything-V2",
+   "upstream_license": "Apache-2.0 (Depth-Anything-V2-Small only)",
+   "attribution": "Depth Anything V2 (Lihe Yang et al., 2024); ONNX export by onnx-community",
+   "note": "candidate D4: dynamic aspect ratio"
+  },
+  {
+   "id": "depth-anything-v2-small-onnx-fp32",
+   "role": "depth",
+   "selected": true,
+   "name": "Depth Anything V2 Small",
+   "variant": "model.onnx (fp32)",
+   "precision": "float32",
+   "runtime": "ONNX Runtime",
+   "parameters": "24.8M (model card)",
+   "repo": "onnx-community/depth-anything-v2-small",
+   "revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
+   "files": [
+    {
+     "path": "onnx/model.onnx",
+     "size": 99060839,
+     "sha256": "afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c"
+    }
+   ],
+   "local_path": "models/depth/onnx/model.onnx",
+   "input": "dynamic: [1,3,H,W], H and W multiples of 14, ImageNet mean/std",
+   "license": "Apache-2.0",
+   "license_url": "https://huggingface.co/onnx-community/depth-anything-v2-small",
+   "upstream": "https://github.com/DepthAnything/Depth-Anything-V2",
+   "upstream_license": "Apache-2.0 (Depth-Anything-V2-Small only)",
+   "attribution": "Depth Anything V2 (Lihe Yang et al., 2024); ONNX export by onnx-community",
+   "note": "candidate D4: dynamic aspect ratio"
+  },
+  {
+   "id": "lama-onnx-fp32-carve",
+   "role": "inpainting",
+   "selected": false,
+   "name": "LaMa (big-lama)",
+   "variant": "lama_fp32.onnx (Carve export, opset 17)",
+   "precision": "float32",
+   "runtime": "ONNX Runtime (CPU)",
+   "repo": "Carve/LaMa-ONNX",
+   "revision": "c3c0c9e468934d62e79c329e35d82dd09ff8c444",
+   "files": [
+    {
+     "path": "lama_fp32.onnx",
+     "size": 208044816,
+     "sha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6"
+    }
+   ],
+   "local_path": "models/inpainting/carve/lama_fp32.onnx",
+   "input": "fixed 512x512",
+   "license": "Apache-2.0",
+   "license_url": "https://huggingface.co/Carve/LaMa-ONNX",
+   "upstream": "https://github.com/advimman/lama",
+   "upstream_license": "Apache-2.0",
+   "attribution": "LaMa: Resolution-robust Large Mask Inpainting with Fourier Convolutions (Suvorov et al., WACV 2022), Samsung AI Center"
+  },
+  {
+   "id": "lama-onnx-512-int8-gronimo",
+   "role": "inpainting",
+   "selected": true,
+   "name": "LaMa (big-lama)",
+   "variant": "lama_512_int8.onnx (weight-only per-channel uint8, FFT as matmul)",
+   "precision": "int8 weights, float32 compute",
+   "runtime": "ONNX Runtime (CPU)",
+   "repo": "g-ronimo/lama",
+   "revision": "7be723c92809c3b52f1bc11c1c403081b5243656",
+   "files": [
+    {
+     "path": "lama_512_int8.onnx",
+     "size": 62074990,
+     "sha256": "cab19978adc306622fe37ef60d4a52103b99c98141d499c2a2366a7ed1255dbe"
+    }
+   ],
+   "local_path": "models/inpainting/gronimo/lama_512_int8.onnx",
+   "input": "fixed 512x512, [1,4,H,W] masked RGB 0-1 + mask",
+   "license": "Apache-2.0",
+   "license_url": "https://huggingface.co/g-ronimo/lama",
+   "upstream": "https://github.com/advimman/lama",
+   "upstream_license": "Apache-2.0",
+   "attribution": "LaMa: Resolution-robust Large Mask Inpainting with Fourier Convolutions (Suvorov et al., WACV 2022), Samsung AI Center"
+  },
+  {
+   "id": "lama-onnx-fp16w-gronimo",
+   "role": "inpainting",
+   "selected": false,
+   "name": "LaMa (big-lama)",
+   "variant": "lama_fp16.onnx (weight-only fp16, any size multiple of 32)",
+   "precision": "float16 weights, float32 compute",
+   "runtime": "ONNX Runtime (CPU)",
+   "repo": "g-ronimo/lama",
+   "revision": "7be723c92809c3b52f1bc11c1c403081b5243656",
+   "files": [
+    {
+     "path": "lama_fp16.onnx",
+     "size": 110513159,
+     "sha256": "11ba60a0e23344f7d42d2aba31cf9a599e9d1b3bb265b41b68595e2a2d72df16"
+    }
+   ],
+   "local_path": "models/inpainting/gronimo/lama_fp16.onnx",
+   "input": "H,W multiples of 32, [1,4,H,W]",
+   "license": "Apache-2.0",
+   "license_url": "https://huggingface.co/g-ronimo/lama",
+   "upstream": "https://github.com/advimman/lama",
+   "upstream_license": "Apache-2.0",
+   "attribution": "LaMa: Resolution-robust Large Mask Inpainting with Fourier Convolutions (Suvorov et al., WACV 2022), Samsung AI Center"
+  }
+ ]
+}

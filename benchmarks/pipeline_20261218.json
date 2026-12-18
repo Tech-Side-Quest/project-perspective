@@ -1,0 +1,261 @@
+{
+ "date": "2026-12-18 18:44",
+ "machine": {
+  "chip": "Apple M4",
+  "memory_gb": 16.0,
+  "macos": "27.2.1",
+  "python": "3.13.4"
+ },
+ "power": "AC",
+ "low_power_mode": false,
+ "camera": {
+  "orbit_az": 4.0,
+  "orbit_el": 1.5,
+  "pivot_z": 2.0
+ },
+ "v1_v2": [
+  {
+   "photo": "desk",
+   "engine": "v1",
+   "working_size": [
+    1600,
+    1064
+   ],
+   "depth_inference_ms": 1932.5,
+   "depth_total_ms": 1949.4,
+   "mesh_build_ms": 35.7,
+   "triangles": 539344,
+   "render_ms": 584.8,
+   "mask_ms": 8.4,
+   "missing_fraction": 0.12305404506240822,
+   "lama_total_ms": 2784.4,
+   "lama_crops": 1,
+   "valid_pixels_preserved": true
+  },
+  {
+   "photo": "desk",
+   "engine": "v2",
+   "working_size": [
+    1600,
+    1064
+   ],
+   "depth_inference_ms": 484.2,
+   "depth_total_ms": 496.5,
+   "mesh_build_ms": 29.1,
+   "triangles": 540318,
+   "render_ms": 481.8,
+   "mask_ms": 13.9,
+   "missing_fraction": 0.10607820530469897,
+   "lama_total_ms": 904.7,
+   "lama_crops": 1,
+   "valid_pixels_preserved": true
+  },
+  {
+   "photo": "indoor_living_room",
+   "engine": "v1",
+   "working_size": [
+    1200,
+    1600
+   ],
+   "depth_inference_ms": 664.5,
+   "depth_total_ms": 668.6,
+   "mesh_build_ms": 39.4,
+   "triangles": 604852,
+   "render_ms": 647.4,
+   "mask_ms": 5.4,
+   "missing_fraction": 0.12459437052408855,
+   "lama_total_ms": 2701.9,
+   "lama_crops": 3,
+   "valid_pixels_preserved": true
+  },
+  {
+   "photo": "indoor_living_room",
+   "engine": "v2",
+   "working_size": [
+    1200,
+    1600
+   ],
+   "depth_inference_ms": 357.4,
+   "depth_total_ms": 361.4,
+   "mesh_build_ms": 31.9,
+   "triangles": 605838,
+   "render_ms": 627.0,
+   "mask_ms": 12.4,
+   "missing_fraction": 0.11421839396158855,
+   "lama_total_ms": 2598.5,
+   "lama_crops": 3,
+   "valid_pixels_preserved": true
+  },
+  {
+   "photo": "architecture_concert_hall",
+   "engine": "v1",
+   "working_size": [
+    1600,
+    1250
+   ],
+   "depth_inference_ms": 388.2,
+   "depth_total_ms": 392.5,
+   "mesh_build_ms": 44.4,
+   "triangles": 636005,
+   "render_ms": 403.5,
+   "mask_ms": 7.2,
+   "missing_fraction": 0.094154052734375,
+   "lama_total_ms": 2721.8,
+   "lama_crops": 3,
+   "valid_pixels_preserved": true
+  },
+  {
+   "photo": "architecture_concert_hall",
+   "engine": "v2",
+   "working_size": [
+    1600,
+    1250
+   ],
+   "depth_inference_ms": 382.4,
+   "depth_total_ms": 386.8,
+   "mesh_build_ms": 35.5,
+   "triangles": 634363,
+   "render_ms": 367.3,
+   "mask_ms": 14.0,
+   "missing_fraction": 0.100570068359375,
+   "lama_total_ms": 3628.4,
+   "lama_crops": 4,
+   "valid_pixels_preserved": true
+  },
+  {
+   "photo": "landscape_lake",
+   "engine": "v1",
+   "working_size": [
+    1600,
+    1063
+   ],
+   "depth_inference_ms": 449.3,
+   "depth_total_ms": 454.0,
+   "mesh_build_ms": 39.0,
+   "triangles": 542213,
+   "render_ms": 282.7,
+   "mask_ms": 3.9,
+   "missing_fraction": 0.04892578125,
+   "lama_total_ms": 1764.3,
+   "lama_crops": 2,
+   "valid_pixels_preserved": true
+  },
+  {
+   "photo": "landscape_lake",
+   "engine": "v2",
+   "working_size": [
+    1600,
+    1063
+   ],
+   "depth_inference_ms": 446.3,
+   "depth_total_ms": 451.0,
+   "mesh_build_ms": 34.7,
+   "triangles": 542271,
+   "render_ms": 301.9,
+   "mask_ms": 9.3,
+   "missing_fraction": 0.043310546875,
+   "lama_total_ms": 1751.6,
+   "lama_crops": 2,
+   "valid_pixels_preserved": true
+  },
+  {
+   "photo": "street_alley",
+   "engine": "v1",
+   "working_size": [
+    1600,
+    1069
+   ],
+   "depth_inference_ms": 446.6,
+   "depth_total_ms": 451.0,
+   "mesh_build_ms": 38.4,
+   "triangles": 545130,
+   "render_ms": 305.9,
+   "mask_ms": 3.8,
+   "missing_fraction": 0.11639939692982457,
+   "lama_total_ms": 850.5,
+   "lama_crops": 1,
+   "valid_pixels_preserved": true
+  },
+  {
+   "photo": "street_alley",
+   "engine": "v2",
+   "working_size": [
+    1600,
+    1069
+   ],
+   "depth_inference_ms": 444.6,
+   "depth_total_ms": 449.4,
+   "mesh_build_ms": 33.3,
+   "triangles": 545306,
+   "render_ms": 305.0,
+   "mask_ms": 10.2,
+   "missing_fraction": 0.1059127718384503,
+   "lama_total_ms": 993.7,
+   "lama_crops": 1,
+   "valid_pixels_preserved": true
+  },
+  {
+   "photo": "thin_bicycles",
+   "engine": "v1",
+   "working_size": [
+    1600,
+    1067
+   ],
+   "depth_inference_ms": 474.9,
+   "depth_total_ms": 479.5,
+   "mesh_build_ms": 37.5,
+   "triangles": 539784,
+   "render_ms": 430.7,
+   "mask_ms": 4.4,
+   "missing_fraction": 0.1397628225658858,
+   "lama_total_ms": 1881.8,
+   "lama_crops": 2,
+   "valid_pixels_preserved": true
+  },
+  {
+   "photo": "thin_bicycles",
+   "engine": "v2",
+   "working_size": [
+    1600,
+    1067
+   ],
+   "depth_inference_ms": 495.7,
+   "depth_total_ms": 500.7,
+   "mesh_build_ms": 32.2,
+   "triangles": 538250,
+   "render_ms": 380.1,
+   "mask_ms": 13.2,
+   "missing_fraction": 0.1372063163433382,
+   "lama_total_ms": 1782.8,
+   "lama_crops": 2,
+   "valid_pixels_preserved": true
+  }
+ ],
+ "v4": {
+  "photo": "desk",
+  "build_wall_s": 53.8,
+  "load_s": 9.21,
+  "predict_s": 40.16,
+  "gaussians": 1179648,
+  "ply_mb": 66.1,
+  "peak_footprint_gb": 12.34,
+  "max_pressure": 4,
+  "swap_growth_gb": 3.61,
+  "device": "mps",
+  "reference_render_800x532_s": 5.01,
+  "reference_render_1600x1064_s": 21.86
+ },
+ "server_rss_mb": 2093.0,
+ "v1_median": {
+  "depth_total_ms": 466.8,
+  "mesh_build_ms": 38.7,
+  "render_ms": 417.1,
+  "lama_total_ms": 2291.8
+ },
+ "v2_median": {
+  "depth_total_ms": 450.2,
+  "mesh_build_ms": 32.8,
+  "render_ms": 373.7,
+  "lama_total_ms": 1767.2
+ }
+}
