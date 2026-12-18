@@ -2,7 +2,7 @@
 # Frozen from the environment the V4 benchmarks ran in; mirrors ml-sharp's own requirements.txt at the pinned commit.
 # Apple ml-sharp (code: Apple sample-code licence; checkpoint: research-use-only, downloaded separately)
 sharp @ git+https://github.com/apple-aiml-research/ml-sharp@aed6527499ef91cba3b54c18d49a870f25947190
-certifi==2025.8.3
+certifi==2026.10.18
 charset-normalizer==3.4.3
 click==8.3.0
 contourpy==1.3.3

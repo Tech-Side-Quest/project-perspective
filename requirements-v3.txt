@@ -3,7 +3,7 @@ accelerate==1.16.0
 annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0
-certifi==2026.11.20
+certifi==2026.10.18
 charset-normalizer==3.5.3
 click==8.5.1
 diffusers==0.43.0
